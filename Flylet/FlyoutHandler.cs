@@ -283,11 +283,10 @@ namespace Flylet
 
             OnScreenFlyoutWindow = flyoutWindow;
             onScreenFlyoutGlass = new FlyoutGlass(flyoutWindow, UIManager);
-            // Media timelines only tick while the flyout can be seen
-            Flylet.Core.Media.Control.TimelineController.IsOnScreen = flyoutWindow.IsVisible;
+            UpdateTimelinesOnScreen();
             flyoutWindow.IsVisibleChanged += (_, e) =>
             {
-                Flylet.Core.Media.Control.TimelineController.IsOnScreen = e.NewValue is true;
+                UpdateTimelinesOnScreen();
                 if (e.NewValue is false)
                 {
                     UIManager.OnFlyoutHidden();
@@ -702,11 +701,28 @@ namespace Flylet
             Environment.Exit(0);
         }
 
+        /// <summary>
+        /// Media timelines only tick while one can be seen: the flyout is open, or Settings (with its media card
+        /// preview) is open and not minimized.
+        /// </summary>
+        private void UpdateTimelinesOnScreen()
+        {
+            bool flyout = OnScreenFlyoutWindow?.IsVisible == true;
+            bool settings = SettingsWindow?.IsVisible == true && SettingsWindow.WindowState != WindowState.Minimized;
+            Flylet.Core.Media.Control.TimelineController.IsOnScreen = flyout || settings;
+        }
+
         public static void ShowSettingsWindow()
         {
             Application.Current.Dispatcher.Invoke(() =>
             {
-                Instance.SettingsWindow ??= new SettingsWindow();
+                if (Instance.SettingsWindow == null)
+                {
+                    Instance.SettingsWindow = new SettingsWindow();
+                    // Its media card preview has a timeline too
+                    Instance.SettingsWindow.IsVisibleChanged += (_, __) => Instance.UpdateTimelinesOnScreen();
+                    Instance.SettingsWindow.StateChanged += (_, __) => Instance.UpdateTimelinesOnScreen();
+                }
                 Instance.SettingsWindow.Show();
                 Instance.SettingsWindow.Activate();
                 Instance.SettingsWindow.Focus();
