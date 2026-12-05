@@ -7,7 +7,7 @@
 <p align="center">Modern, Fluent-style replacements for the Windows volume, brightness, media and lock-key pop-ups.</p>
 
 <p align="center">
-  <a href="https://apps.microsoft.com/detail/9NPSS6NW7T23"><img src="https://img.shields.io/badge/Microsoft%20Store-450%2B%20installs-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="450+ installs on the Microsoft Store"></a>
+  <img src="https://img.shields.io/badge/Microsoft%20Store-450%20installs-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="450 installs on the Microsoft Store">
   <br><sub>as of December 2026</sub>
 </p>
 
