@@ -52,9 +52,15 @@ namespace Flylet.Core.AppInformation
             if (string.IsNullOrEmpty(Data.AppUserModelId)
                 || string.IsNullOrWhiteSpace(Data.AppUserModelId))
             {
+                // This is an async void: an exception here (the app already closed, or no access to it)
+                // would end Flylet, so a failed lookup just leaves the card without a name and icon
                 await Task.Run(() =>
                 {
-                    appUserModelId = GetAppUserModelIdForProcess();
+                    try
+                    {
+                        appUserModelId = GetAppUserModelIdForProcess();
+                    }
+                    catch { }
                 });
             }
 
@@ -106,15 +112,19 @@ namespace Flylet.Core.AppInformation
                 }
                 catch { }
 
-                if (File.Exists(logoPath))
+                try
                 {
-                    MemoryStream memoryStream = new();
-                    byte[] fileBytes = File.ReadAllBytes(logoPath);
-                    memoryStream.Write(fileBytes, 0, fileBytes.Length);
-                    memoryStream.Seek(0, SeekOrigin.Begin);
+                    if (File.Exists(logoPath))
+                    {
+                        MemoryStream memoryStream = new();
+                        byte[] fileBytes = File.ReadAllBytes(logoPath);
+                        memoryStream.Write(fileBytes, 0, fileBytes.Length);
+                        memoryStream.Seek(0, SeekOrigin.Begin);
 
-                    LogoStream = memoryStream;
+                        LogoStream = memoryStream;
+                    }
                 }
+                catch { }
             });
 
             InfoFetched?.Invoke(this, null);
@@ -206,15 +216,8 @@ namespace Flylet.Core.AppInformation
 
         private string GetAppUserModelIdForProcess()
         {
-            using var process = Process.GetProcessById((int)Data.ProcessId);
-            if (process == null)
-                return string.Empty;
-
-            int amuidBufferLength = 512;
-            StringBuilder amuidBuffer = new(amuidBufferLength);
-
-            GetApplicationUserModelId(process.Handle, ref amuidBufferLength, amuidBuffer);
-            return amuidBuffer.ToString();
+            // Process.Handle asks for full access and throws for apps running as administrator
+            return GetProcessAppUserModelId(Data.ProcessId);
         }
 
         protected override void Disconnect()

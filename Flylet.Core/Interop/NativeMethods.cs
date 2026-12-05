@@ -959,6 +959,28 @@ namespace Flylet.Core.Interop
             }
         }
 
+        /// <summary>
+        /// Gets a packaged process's AppUserModelId, or an empty string. Uses limited access, so it doesn't throw
+        /// "Access is denied" for apps running as administrator (the GitHub issue #1 crash, in its packaged-app form).
+        /// </summary>
+        public static string GetProcessAppUserModelId(uint processId)
+        {
+            IntPtr hProcess = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, processId);
+            if (hProcess == IntPtr.Zero)
+                return string.Empty;
+
+            try
+            {
+                int length = 512;
+                var buffer = new StringBuilder(length);
+                return GetApplicationUserModelId(hProcess, ref length, buffer) == 0 ? buffer.ToString() : string.Empty;
+            }
+            finally
+            {
+                CloseHandle(hProcess);
+            }
+        }
+
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, PreserveSig = true)]
         internal static extern int GetApplicationUserModelId(
             IntPtr hProcess,
