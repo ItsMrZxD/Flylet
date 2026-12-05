@@ -722,4 +722,7 @@
   <data name="Settings.ShowCardShine" xml:space="preserve">
     <value>Kilau kartu</value>
   </data>
+  <data name="About.OpenCrashLogs" xml:space="preserve">
+    <value>Buka folder log kerusakan</value>
+  </data>
 </root>

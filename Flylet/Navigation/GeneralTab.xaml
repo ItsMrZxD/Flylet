@@ -106,6 +106,8 @@
                                         NavigateUri="https://ko-fi.com/itsmrzxd" />
                     <ui:HyperlinkButton Content="{x:Static resx:Strings.About_OpenNewIssue}"
                                         NavigateUri="https://github.com/ItsMrZxD/Flylet/issues/new/choose" />
+                    <ui:HyperlinkButton x:Name="CrashLogsLink" x:FieldModifier="private" Visibility="Collapsed"
+                                        Content="{x:Static resx:Strings.About_OpenCrashLogs}" Click="CrashLogsLink_Click" />
                     <ui:HyperlinkButton Content="{x:Static resx:Strings.About_Contributors}"
                                         NavigateUri="https://github.com/ItsMrZxD/Flylet/graphs/contributors" />
                     <ui:HyperlinkButton Content="{x:Static resx:Strings.About_Dependencies}"

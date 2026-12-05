@@ -133,6 +133,15 @@ namespace Flylet.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Open crash logs folder.
+        /// </summary>
+        public static string About_OpenCrashLogs {
+            get {
+                return ResourceManager.GetString("About.OpenCrashLogs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Open a new issue.
         /// </summary>
         public static string About_OpenNewIssue {

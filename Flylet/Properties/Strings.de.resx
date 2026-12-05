@@ -722,4 +722,7 @@
   <data name="Settings.ShowCardShine" xml:space="preserve">
     <value>Kartenglanz</value>
   </data>
+  <data name="About.OpenCrashLogs" xml:space="preserve">
+    <value>Ordner mit Absturzprotokollen öffnen</value>
+  </data>
 </root>

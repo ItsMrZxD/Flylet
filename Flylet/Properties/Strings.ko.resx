@@ -722,4 +722,7 @@
   <data name="Settings.ShowCardShine" xml:space="preserve">
     <value>카드 광택</value>
   </data>
+  <data name="About.OpenCrashLogs" xml:space="preserve">
+    <value>충돌 로그 폴더 열기</value>
+  </data>
 </root>

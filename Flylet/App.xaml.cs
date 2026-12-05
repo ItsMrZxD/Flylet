@@ -11,6 +11,10 @@ namespace Flylet
         {
             InitializeComponent();
             Startup += App_Startup;
+
+            // Logged only, not handled: an unhandled UI error still ends the app as before
+            DispatcherUnhandledException += (_, e) =>
+                Flylet.Core.Helpers.CrashLog.Write("Dispatcher", e.Exception, fatal: !e.Handled);
             JumpListHelper.CreateJumpList();
 
             EventManager.RegisterClassHandler(typeof(ComboBox), UIElement.PreviewMouseWheelEvent,

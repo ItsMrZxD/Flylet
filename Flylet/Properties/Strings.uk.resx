@@ -722,4 +722,7 @@
   <data name="Settings.ShowCardShine" xml:space="preserve">
     <value>Блиск карток</value>
   </data>
+  <data name="About.OpenCrashLogs" xml:space="preserve">
+    <value>Відкрити теку з журналами збоїв</value>
+  </data>
 </root>

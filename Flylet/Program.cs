@@ -1,9 +1,12 @@
 ﻿using Flylet.AppLifecycle;
+using Flylet.Core.Helpers;
 using Flylet.Core.Interop;
 using Flylet.Helpers;
 using System;
+using System.IO;
 using System.Reflection;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace Flylet
 {
@@ -15,6 +18,8 @@ namespace Flylet
         [STAThread]
         private static void Main(string[] args)
         {
+            StartCrashLog();
+
             Thread thread = new(() => {
                 AppLifecycleManager.StartApplication(args, () =>
                 {
@@ -37,6 +42,31 @@ namespace Flylet
             //If you lauch directly from the host bridge it won't be STA.
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
+        }
+
+        /// <summary>
+        /// Writes unhandled exceptions to LocalState\CrashLogs (see <see cref="CrashLog"/>). Only logs: what happens
+        /// after an error (crash or not) stays as it was. Native crashes in FlyletBridge and hangs aren't caught.
+        /// </summary>
+        private static void StartCrashLog()
+        {
+            try
+            {
+                CrashLog.Folder = Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, "CrashLogs");
+            }
+            catch
+            {
+                // Not packaged (e.g. run straight from bin\): keep the logs next to the app's other data
+                CrashLog.Folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    AppName, "CrashLogs");
+            }
+
+            try { CrashLog.AppVersion = AppVersion; } catch { }
+
+            AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+                CrashLog.Write("AppDomain", e.ExceptionObject as Exception, e.IsTerminating);
+            TaskScheduler.UnobservedTaskException += (_, e) =>
+                CrashLog.Write("UnobservedTask", e.Exception, fatal: false);
         }
 
         /// <summary>

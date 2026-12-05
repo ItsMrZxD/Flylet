@@ -1,3 +1,4 @@
+using Flylet.Core.Helpers;
 using Flylet.Helpers;
 using System.Diagnostics;
 using System.Windows;
@@ -21,6 +22,12 @@ namespace Flylet.Navigation
         {
             Loaded -= GeneralTab_Loaded;
 
+            // Only shown once Flylet has logged a crash, so a normal install never sees it
+            if (CrashLog.HasLogs())
+            {
+                CrashLogsLink.Visibility = Visibility.Visible;
+            }
+
             if (await StoreUpdateChecker.IsUpdateAvailableAsync())
             {
                 UpdatePanel.Visibility = Visibility.Visible;
@@ -30,6 +37,21 @@ namespace Flylet.Navigation
         private void OpenInStoreButton_Click(object sender, RoutedEventArgs e)
         {
             StoreUpdateChecker.OpenStorePage();
+        }
+
+        private void CrashLogsLink_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo()
+                {
+                    FileName = CrashLog.Folder,
+                    UseShellExecute = true
+                });
+            }
+            catch
+            {
+            }
         }
 
         private void RateAndReviewButton_Click(object sender, RoutedEventArgs e)

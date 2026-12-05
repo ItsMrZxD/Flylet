@@ -722,4 +722,7 @@
   <data name="Settings.ShowCardShine" xml:space="preserve">
     <value>卡片光泽</value>
   </data>
+  <data name="About.OpenCrashLogs" xml:space="preserve">
+    <value>打开崩溃日志文件夹</value>
+  </data>
 </root>

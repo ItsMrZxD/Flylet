@@ -722,4 +722,7 @@
   <data name="Settings.ShowCardShine" xml:space="preserve">
     <value>कार्ड चमक</value>
   </data>
+  <data name="About.OpenCrashLogs" xml:space="preserve">
+    <value>क्रैश लॉग फ़ोल्डर खोलें</value>
+  </data>
 </root>
