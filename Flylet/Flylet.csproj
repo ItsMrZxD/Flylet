@@ -21,6 +21,12 @@
     <LangVersion>preview</LangVersion>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- The Windows SDK projection grows from 25 MB to 55 MB pre-compiled; Flylet calls little of it. A build that
+         isn't clean keeps the old 55 MB copy in bin\Release\win-x64\publish (publish only copies newer files) -->
+    <PublishReadyToRunExclude Include="Microsoft.Windows.SDK.NET.dll" />
+  </ItemGroup>
+
   <PropertyGroup Condition="$(Version.Contains('-beta'))">
     <DefineConstants>BETA</DefineConstants>
   </PropertyGroup>
