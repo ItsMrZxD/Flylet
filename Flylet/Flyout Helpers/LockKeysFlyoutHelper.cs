@@ -1,4 +1,5 @@
 ﻿using Flylet.Controls;
+using Flylet.Core.Interop;
 using Flylet.Helpers;
 using Flylet.Utilities;
 using System.Windows.Input;
@@ -92,7 +93,7 @@ namespace Flylet
 
         private bool IsKeyPressed;
 
-        private void KeyPressed(Key key, int virtualKey)
+        private void KeyPressed(Key key, int virtualKey, KeyHookState state)
         {
             if (IsKeyPressed)
             {
@@ -117,12 +118,13 @@ namespace Flylet
                     return;
                 }
 
-                if (lk == LockKeys.Insert && Keyboard.Modifiers != ModifierKeys.None)
+                if (lk == LockKeys.Insert && state.Modifiers != ModifierKeys.None)
                 {
                     return;
                 }
 
-                Prepare(lk, !Keyboard.IsKeyToggled(key));
+                // The state from the moment of the press: by now the key has already flipped
+                Prepare(lk, !state.WasToggled);
                 RequestShowFlyout();
             }
         }

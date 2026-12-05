@@ -15,9 +15,9 @@ namespace Flylet.Private
             FlyoutHandler.Instance.KeyboardHook.KeyDown += KeyboardHook_KeyDown;
         }
 
-        private static void KeyboardHook_KeyDown(Key key, int virtualKey)
+        private static void KeyboardHook_KeyDown(Key key, int virtualKey, Flylet.Core.Interop.KeyHookState state)
         {
-            if (key == Key.S && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift | ModifierKeys.Alt))
+            if (key == Key.S && state.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift | ModifierKeys.Alt))
             {
                 RenderAndSaveScreenshot();
             }
