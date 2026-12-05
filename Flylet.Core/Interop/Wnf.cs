@@ -23,30 +23,39 @@ namespace Flylet.Core.Interop
             }
         }
 
+        private const int STATUS_BUFFER_TOO_SMALL = unchecked((int)0xC0000023);
+
         /// <summary>
         /// Retrieves latest data from a specified wnf id
         /// </summary>
         /// <param name="state">Wnf Id</param>
-        /// <returns>Wnf State Data</returns>
+        /// <returns>Wnf State Data, or empty data (changestamp 0) if the query failed</returns>
         public static WnfStateData QueryWnf(ulong state)
         {
-            var data = new WnfStateData();
-            int tries = 10;
+            // The old loop compared the int status to 0xC0000023 (a uint, so never equal), never stopped on
+            // success (10 queries every time), and on "buffer too small" read the bigger size out of the 4 KB
+            // buffer. Now: retry only with the size Windows asks for, stop on success, read only what was written.
             int size = 4096;
-            while (tries-- > 0)
+            for (int tries = 0; tries < 10; tries++)
             {
                 using (SafeHGlobalBuffer buffer = new SafeHGlobalBuffer(size))
                 {
-                    int status;
-                    status = ZwQueryWnfStateData(ref state, null, IntPtr.Zero, out uint changestamp, buffer, ref size);
+                    int written = size;
+                    int status = ZwQueryWnfStateData(ref state, null, IntPtr.Zero, out uint changestamp, buffer, ref written);
 
-                    if (status == 0xC0000023)
+                    if (status == STATUS_BUFFER_TOO_SMALL && written > size)
+                    {
+                        size = written;
                         continue;
-                    buffer.SetLength(size);
-                    data = new WnfStateData(changestamp, buffer.ReadBytes(size));
+                    }
+
+                    if (status < 0 || written < 0 || written > size)
+                        return new WnfStateData();
+
+                    return new WnfStateData(changestamp, buffer.ReadBytes(written));
                 }
             }
-            return data;
+            return new WnfStateData();
         }
 
         /// <summary>
