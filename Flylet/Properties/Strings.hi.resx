@@ -372,7 +372,7 @@
     <value>मीडिया के थंबनेल को मीडिया नियंत्रण की पृष्ठभूमि के रूप में उपयोग करें</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Flylet पर आधारित (MIT लाइसेंस)</value>
+    <value>ModernFlyouts पर आधारित (MIT लाइसेंस)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>रंग</value>

@@ -372,7 +372,7 @@
     <value>שימוש בתמונה הממוזערת של המדיה כרקע של פקד המדיה</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>מבוסס על Flylet (רישיון MIT)</value>
+    <value>מבוסס על ModernFlyouts (רישיון MIT)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>צבעים</value>

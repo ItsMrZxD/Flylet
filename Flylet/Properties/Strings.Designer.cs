@@ -124,7 +124,7 @@ namespace Flylet.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Based on Flylet (MIT License).
+        ///   Looks up a localized string similar to Based on ModernFlyouts (MIT License).
         /// </summary>
         public static string About_BasedOn {
             get {

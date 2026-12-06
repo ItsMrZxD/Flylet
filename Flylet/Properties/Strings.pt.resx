@@ -459,7 +459,7 @@
     <value>Move-se com o que o PC estiver tocando. Desligado quando "Usar menos memória" está ativado.</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Baseado no Flylet (Licença MIT)</value>
+    <value>Baseado no ModernFlyouts (Licença MIT)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Cores</value>

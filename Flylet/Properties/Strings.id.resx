@@ -459,7 +459,7 @@
     <value>Bergerak mengikuti apa pun yang diputar PC Anda. Mati saat "Gunakan lebih sedikit memori" aktif.</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Berdasarkan Flylet (Lisensi MIT)</value>
+    <value>Berdasarkan ModernFlyouts (Lisensi MIT)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Warna</value>

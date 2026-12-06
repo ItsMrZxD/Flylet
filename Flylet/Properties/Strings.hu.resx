@@ -390,7 +390,7 @@
     <value>Függőleges igazítás</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>A Flylet alapján (MIT licenc)</value>
+    <value>A ModernFlyouts alapján (MIT licenc)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Színek</value>

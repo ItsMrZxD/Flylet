@@ -372,7 +372,7 @@
     <value>Dùng hình thu nhỏ của phương tiện làm nền cho điều khiển phương tiện</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Dựa trên Flylet (Giấy phép MIT)</value>
+    <value>Dựa trên ModernFlyouts (Giấy phép MIT)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Màu sắc</value>

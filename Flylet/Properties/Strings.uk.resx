@@ -372,7 +372,7 @@
     <value>Використовувати мініатюру медіа як тло елемента керування медіа</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Засновано на Flylet (ліцензія MIT)</value>
+    <value>Засновано на ModernFlyouts (ліцензія MIT)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Кольори</value>

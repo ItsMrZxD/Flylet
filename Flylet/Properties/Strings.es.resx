@@ -330,7 +330,7 @@
     <value>Alineación vertical</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Basado en Flylet (licencia MIT)</value>
+    <value>Basado en ModernFlyouts (licencia MIT)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Colores</value>

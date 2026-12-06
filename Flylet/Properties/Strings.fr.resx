@@ -459,7 +459,7 @@
     <value>Bouge avec tout ce que joue votre PC. Désactivé quand « Utiliser moins de mémoire » est activé.</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Basé sur Flylet (licence MIT)</value>
+    <value>Basé sur ModernFlyouts (licence MIT)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Couleurs</value>

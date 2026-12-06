@@ -372,7 +372,7 @@
     <value>Nota smámynd miðilsins sem bakgrunn miðlastýringarinnar</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Byggt á Flylet (MIT-leyfi)</value>
+    <value>Byggt á ModernFlyouts (MIT-leyfi)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Litir</value>

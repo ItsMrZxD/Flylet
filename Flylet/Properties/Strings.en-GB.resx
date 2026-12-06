@@ -372,7 +372,7 @@
     <value>Use media&apos;s thumbnail as media control&apos;s background</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Based on Flylet (MIT License)</value>
+    <value>Based on ModernFlyouts (MIT License)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Colours</value>

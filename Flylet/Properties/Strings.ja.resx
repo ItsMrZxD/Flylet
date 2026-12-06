@@ -390,7 +390,7 @@
     <value>垂直方向の配置</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Flylet をベースにしています (MIT ライセンス)</value>
+    <value>ModernFlyouts をベースにしています (MIT ライセンス)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>色</value>

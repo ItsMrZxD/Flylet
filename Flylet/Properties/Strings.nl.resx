@@ -372,7 +372,7 @@
     <value>De miniatuur van de media als achtergrond van het mediabesturingselement gebruiken</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Gebaseerd op Flylet (MIT-licentie)</value>
+    <value>Gebaseerd op ModernFlyouts (MIT-licentie)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Kleuren</value>

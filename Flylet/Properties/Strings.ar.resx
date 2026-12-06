@@ -390,7 +390,7 @@
     <value>انحياز عمودي</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>مبني على Flylet (رخصة MIT)</value>
+    <value>مبني على ModernFlyouts (رخصة MIT)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>الألوان</value>

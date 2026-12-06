@@ -372,7 +372,7 @@
     <value>使用媒体缩略图作为媒体控件的背景</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>基于 Flylet（MIT 许可证）</value>
+    <value>基于 ModernFlyouts（MIT 许可证）</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>颜色</value>

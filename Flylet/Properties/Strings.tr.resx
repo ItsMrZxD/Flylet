@@ -390,7 +390,7 @@
     <value>Dikey hizalama</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Flylet tabanlıdır (MIT Lisansı)</value>
+    <value>ModernFlyouts tabanlıdır (MIT Lisansı)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Renkler</value>

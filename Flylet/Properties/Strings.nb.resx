@@ -372,7 +372,7 @@
     <value>Bruk mediets miniatyrbilde som bakgrunn for mediekontrollen</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Basert på Flylet (MIT-lisens)</value>
+    <value>Basert på ModernFlyouts (MIT-lisens)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Farger</value>

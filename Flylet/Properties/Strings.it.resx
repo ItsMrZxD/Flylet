@@ -372,7 +372,7 @@
     <value>Usa la miniatura del contenuto multimediale come sfondo del controllo multimediale</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Basato su Flylet (licenza MIT)</value>
+    <value>Basato su ModernFlyouts (licenza MIT)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Colori</value>

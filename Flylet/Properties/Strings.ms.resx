@@ -372,7 +372,7 @@
     <value>Gunakan lakaran kecil media sebagai latar belakang kawalan media</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Berdasarkan Flylet (Lesen MIT)</value>
+    <value>Berdasarkan ModernFlyouts (Lesen MIT)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Warna</value>

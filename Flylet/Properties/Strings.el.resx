@@ -372,7 +372,7 @@
     <value>Χρήση της μικρογραφίας του μέσου ως φόντου του στοιχείου ελέγχου πολυμέσων</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Βασισμένο στο Flylet (άδεια MIT)</value>
+    <value>Βασισμένο στο ModernFlyouts (άδεια MIT)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Χρώματα</value>

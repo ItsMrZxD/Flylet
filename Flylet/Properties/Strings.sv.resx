@@ -372,7 +372,7 @@
     <value>Använd mediets miniatyrbild som bakgrund för mediekontrollen</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Baserad på Flylet (MIT-licens)</value>
+    <value>Baserad på ModernFlyouts (MIT-licens)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Färger</value>

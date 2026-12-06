@@ -367,7 +367,7 @@
     <value>Использовать миниатюру мультимедиа в качестве фона элемента управления</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Основано на Flylet (лицензия MIT)</value>
+    <value>Основано на ModernFlyouts (лицензия MIT)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Цвета</value>

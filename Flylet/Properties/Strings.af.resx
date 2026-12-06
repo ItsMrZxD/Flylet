@@ -372,7 +372,7 @@
     <value>Gebruik die media se kleinkiekie as die mediabeheer se agtergrond</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Gebaseer op Flylet (MIT-lisensie)</value>
+    <value>Gebaseer op ModernFlyouts (MIT-lisensie)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>Kleure</value>

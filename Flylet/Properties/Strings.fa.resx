@@ -372,7 +372,7 @@
     <value>از تصویر کوچک رسانه به‌عنوان پس‌زمینه کنترل رسانه استفاده شود</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>بر پایه Flylet (مجوز MIT)</value>
+    <value>بر پایه ModernFlyouts (مجوز MIT)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>رنگ‌ها</value>

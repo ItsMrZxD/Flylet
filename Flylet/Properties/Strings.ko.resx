@@ -390,7 +390,7 @@
     <value>수직 정렬</value>
   </data>
   <data name="About.BasedOn" xml:space="preserve">
-    <value>Flylet 기반 (MIT 라이선스)</value>
+    <value>ModernFlyouts 기반 (MIT 라이선스)</value>
   </data>
   <data name="Settings.Colors" xml:space="preserve">
     <value>색</value>
