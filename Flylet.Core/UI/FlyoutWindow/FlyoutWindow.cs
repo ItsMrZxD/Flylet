@@ -110,7 +110,9 @@ namespace Flylet.Core.UI
 
                 if (FlyoutWindowType == FlyoutWindowType.OnScreen)
                 {
-                    PositionOnScreenFlyout(ref x, ref y, width, height);
+                    // No monitor right now: keep the flyout where it is
+                    if (!PositionOnScreenFlyout(ref x, ref y, width, height))
+                        return;
                 }
                 else if (FlyoutWindowType == FlyoutWindowType.Tray)
                 {

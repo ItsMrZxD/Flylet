@@ -5,15 +5,18 @@ namespace Flylet.Core.UI
 {
     public partial class FlyoutWindow
     {
-        private void PositionOnScreenFlyout(ref double x, ref double y, double width, double height)
+        /// <returns>False when there is no monitor to place the flyout on.</returns>
+        private bool PositionOnScreenFlyout(ref double x, ref double y, double width, double height)
         {
             var margin = Margin;
             var offset = Offset;
             var monitor = PreferredDisplayMonitor
                 ?? DisplayManager.Instance.PrimaryDisplayMonitor;
 
+            // All monitors can be gone for a moment (remote desktop disconnect, unplugged dock, graphics driver
+            // reset): leave the flyout where it is rather than ending Flylet
             if (monitor == null)
-                throw new NullReferenceException("Dats imbajible");
+                return false;
 
             double monitorX = monitor.WorkingArea.X;
             double monitorY = monitor.WorkingArea.Y;
@@ -59,6 +62,8 @@ namespace Flylet.Core.UI
                 double offsetY = ((offset.Top + offset.Bottom) / 2 - offset.Top) * DpiScale;
                 y = monitorY + (monitorHeight / 2) - (height / 2) + margin.Top - margin.Bottom + offsetY;
             }
+
+            return true;
         }
 
         private FlyoutWindowExpandDirection CalculateActualExpandDirectionOnScreen()
