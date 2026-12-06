@@ -171,7 +171,18 @@ namespace Flylet
 
         private void Client_DefaultDeviceChanged(object sender, string e)
         {
-            MMDevice mmdevice = string.IsNullOrEmpty(e) ? null : enumerator.GetDevice(e);
+            // Windows calls this on its own thread; a device that vanished again before we looked it up throws
+            MMDevice mmdevice;
+            try
+            {
+                mmdevice = string.IsNullOrEmpty(e) ? null : enumerator.GetDevice(e);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"{nameof(AudioFlyoutHelper)}: {ex.Message}");
+                return;
+            }
+
             UpdateDevice(mmdevice);
         }
 
@@ -179,15 +190,16 @@ namespace Flylet
         {
             if (device != null)
             {
-                device.AudioEndpointVolume.OnVolumeNotification -= AudioEndpointVolume_OnVolumeNotification;
+                // Throws when the old device is already gone
+                try { device.AudioEndpointVolume.OnVolumeNotification -= AudioEndpointVolume_OnVolumeNotification; } catch { }
             }
 
             device = mmdevice;
             string deviceId = null;
             try { deviceId = mmdevice?.ID; } catch { }
-            Application.Current.Dispatcher.BeginInvoke(() => mixer.SetDevice(IsEnabled ? deviceId : null));
+            RunOnUi(() => mixer.SetDevice(IsEnabled ? deviceId : null), forceQueue: true);
             // The music visualizer's capture stays on the old device, which has gone quiet
-            Application.Current.Dispatcher.BeginInvoke(LoopbackAudioCapture.Shared.Restart);
+            RunOnUi(LoopbackAudioCapture.Shared.Restart, forceQueue: true);
             if (device != null)
             {
                 try
@@ -197,9 +209,33 @@ namespace Flylet
                 }
                 catch { }
 
-                Application.Current.Dispatcher.Invoke(() => PrimaryContent = volumeControl);
+                RunOnUi(() => PrimaryContent = volumeControl);
             }
-            else { Application.Current.Dispatcher.Invoke(() => PrimaryContent = noDeviceMessageBlock); }
+            else { RunOnUi(() => PrimaryContent = noDeviceMessageBlock); }
+        }
+
+        /// <summary>
+        /// Runs an action on the UI thread. Windows' audio callbacks arrive on their own threads, and Application.Current
+        /// is null (or its dispatcher is shutting down) while Flylet exits: Invoke from there threw and ended the app.
+        /// On the UI thread it runs right away, as before; from another thread it is queued instead of waiting for the UI.
+        /// </summary>
+        private static void RunOnUi(Action action, bool forceQueue = false)
+        {
+            var dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher == null || dispatcher.HasShutdownStarted)
+                return;
+
+            try
+            {
+                if (!forceQueue && dispatcher.CheckAccess())
+                    action();
+                else
+                    dispatcher.BeginInvoke(action);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"{nameof(AudioFlyoutHelper)}: {ex.Message}");
+            }
         }
 
         private void AudioEndpointVolume_OnVolumeNotification(AudioVolumeNotificationData data)
@@ -228,7 +264,7 @@ namespace Flylet
 
         private void UpdateVolume(double volume)
         {
-            Application.Current.Dispatcher.Invoke(() =>
+            RunOnUi(() =>
             {
                 UpdateVolumeGlyph(volume);
                 volumeControl.textVal.Text = Math.Round(volume).ToString("00");
