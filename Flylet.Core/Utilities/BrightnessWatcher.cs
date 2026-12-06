@@ -51,8 +51,18 @@ namespace Flylet.Core.Utilities
 
         private void HandleEvent(object sender, EventArrivedEventArgs e)
         {
-            int value = int.Parse(e.NewEvent.Properties["Brightness"].Value.ToString());
-            Changed?.Invoke(this, new BrightnessChangedEventArgs(value));
+            // Runs on a WMI thread: an exception here (odd event data, a handler that throws) would end Flylet
+            try
+            {
+                if (!int.TryParse(e.NewEvent.Properties["Brightness"].Value?.ToString(), out int value))
+                    return;
+
+                Changed?.Invoke(this, new BrightnessChangedEventArgs(value));
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"{nameof(BrightnessWatcher)}: {ex.Message}");
+            }
         }
     }
 

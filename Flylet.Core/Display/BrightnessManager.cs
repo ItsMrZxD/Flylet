@@ -251,11 +251,24 @@ namespace Flylet.Core.Display
 
         private void BrightnessWatcher_Changed(object sender, BrightnessChangedEventArgs e)
         {
-            Application.Current.Dispatcher.Invoke(() =>
+            // Runs on a WMI thread. Application.Current is null (or its dispatcher is shutting down) while
+            // Flylet exits, and Invoke from there throws; BeginInvoke also keeps this thread from waiting on the UI
+            var dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher == null || dispatcher.HasShutdownStarted)
+                return;
+
+            try
             {
-                if (DefaultBrightnessController != null)
-                    DefaultBrightnessController.UpdateBrightness(e.NewValue);
-            });
+                dispatcher.BeginInvoke(() =>
+                {
+                    if (DefaultBrightnessController != null)
+                        DefaultBrightnessController.UpdateBrightness(e.NewValue);
+                });
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"{nameof(BrightnessManager)}: {ex.Message}");
+            }
         }
     }
 }
