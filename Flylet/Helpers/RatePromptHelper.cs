@@ -51,6 +51,11 @@ namespace Flylet.Helpers
 
             attemptedThisRun = true;
 
+            // Saved BEFORE asking the Store: the Store call can crash the whole process in native code (an access
+            // violation no catch can stop), and without this a crash would repeat on every launch. A plain error
+            // below puts it back, so offline and similar failures still retry next run.
+            AppDataHelper.RatePromptHandled = true;
+
             try
             {
                 var store = StoreContext.GetDefault();
@@ -60,14 +65,15 @@ namespace Flylet.Helpers
 
                 // Rated or dismissed both count as asked. Errors (offline, no Store listing, as in
                 // the dev build) don't, so the next run tries again.
-                if (result.Status is StoreRateAndReviewStatus.Succeeded or StoreRateAndReviewStatus.CanceledByUser)
+                if (result.Status is not (StoreRateAndReviewStatus.Succeeded or StoreRateAndReviewStatus.CanceledByUser))
                 {
-                    AppDataHelper.RatePromptHandled = true;
+                    AppDataHelper.RatePromptHandled = false;
                 }
             }
             catch
             {
-                // Never let a rating prompt bother the user
+                // Never let a rating prompt bother the user; try again next run
+                AppDataHelper.RatePromptHandled = false;
             }
         }
 
