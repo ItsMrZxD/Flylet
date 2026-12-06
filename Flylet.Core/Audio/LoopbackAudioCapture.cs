@@ -120,7 +120,20 @@ namespace Flylet.Core.Audio
             }
         }
 
+        // Runs on NAudio's capture thread, where an exception would end Flylet: the waves just stop for that packet
         private void OnDataAvailable(object sender, WaveInEventArgs e)
+        {
+            try
+            {
+                ProcessData(sender, e);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Loopback capture data failed: {ex.Message}");
+            }
+        }
+
+        private void ProcessData(object sender, WaveInEventArgs e)
         {
             var format = ((WasapiLoopbackCapture)sender).WaveFormat;
             if (format.Encoding != WaveFormatEncoding.IeeeFloat && format.Encoding != WaveFormatEncoding.Extensible)
