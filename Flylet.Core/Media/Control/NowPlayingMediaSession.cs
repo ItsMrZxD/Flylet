@@ -33,7 +33,18 @@ namespace Flylet.Core.Media.Control
         public NowPlayingMediaSession(NowPlayingSession nowPlayingSession)
         {
             NPSession = nowPlayingSession;
-            Initialize();
+
+            try
+            {
+                Initialize();
+            }
+            catch
+            {
+                // The caller never gets this object, so nothing else would unhook it from NPSM, the timeline's
+                // static event or the app info fetch
+                Disconnect();
+                throw;
+            }
         }
 
         private void Initialize()
