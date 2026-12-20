@@ -326,12 +326,6 @@ namespace Flylet.Helpers
             set => SetValue(value);
         }
 
-        public static SeasonalThemeMode SeasonalThemeMode
-        {
-            get => GetValue(DefaultValuesStore.SeasonalThemeMode);
-            set => SetValue(value);
-        }
-
         public static MediaCardArt MediaCardArt
         {
             get => GetValue(DefaultValuesStore.MediaCardLayout.Art);

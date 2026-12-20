@@ -725,19 +725,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>打开崩溃日志文件夹</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>圣诞主题</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>为此窗口添加雪花和彩灯。“自动”会在 12 月 1 日至 1 月 6 日期间开启。</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>自动</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>打开</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>关闭</value>
-  </data>
 </root>

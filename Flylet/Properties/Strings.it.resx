@@ -725,19 +725,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Apri la cartella dei log degli arresti anomali</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Tema natalizio</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Decora questa finestra con neve e luci. Automatico lo attiva dal 1° dicembre al 6 gennaio.</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Automatico</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>Attivato</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Disattivato</value>
-  </data>
 </root>

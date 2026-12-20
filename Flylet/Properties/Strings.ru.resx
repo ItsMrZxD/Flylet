@@ -726,19 +726,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Открыть папку с журналами сбоев</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Рождественская тема</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Украшает это окно снегом и огоньками. «Автоматически» включает её с 1 декабря по 6 января.</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Автоматически</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>Вкл.</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Выкл.</value>
-  </data>
 </root>

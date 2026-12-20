@@ -725,19 +725,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Map met crashlogboeken openen</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Kerstthema</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Versiert dit venster met sneeuw en lichtjes. Automatisch zet het aan van 1 december tot 6 januari.</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Automatisch</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>Aan</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Uit</value>
-  </data>
 </root>

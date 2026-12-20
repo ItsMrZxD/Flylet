@@ -257,29 +257,6 @@ namespace Flylet.UI
             }
         }
 
-        private SeasonalThemeMode seasonalThemeMode = DefaultValuesStore.SeasonalThemeMode;
-
-        /// <summary>
-        /// Automatic (December 1 to January 6), always on or off: whether the settings window is dressed for Christmas.
-        /// </summary>
-        public SeasonalThemeMode SeasonalThemeMode
-        {
-            get => seasonalThemeMode;
-            set
-            {
-                if (SetProperty(ref seasonalThemeMode, value))
-                {
-                    AppDataHelper.SeasonalThemeMode = value;
-                    OnPropertyChanged(nameof(IsChristmasThemeActive));
-                }
-            }
-        }
-
-        /// <summary>
-        /// Read on demand rather than cached, so Automatic notices the date changing while the app runs.
-        /// </summary>
-        public bool IsChristmasThemeActive => SeasonalTheme.IsChristmasThemeActive(seasonalThemeMode, DateTime.Now);
-
         #region Music visualizer
 
         private VisualizerPreset visualizerPreset = DefaultValuesStore.VisualizerPreset;
@@ -1659,7 +1636,6 @@ namespace Flylet.UI
             ShowCardShine = AppDataHelper.ShowCardShine;
             VolumeMixerExpanded = AppDataHelper.VolumeMixerExpanded;
             UseLessMemory = AppDataHelper.UseLessMemory;
-            SeasonalThemeMode = AppDataHelper.SeasonalThemeMode;
 
             // Straight into the fields: the setters would re-save what was just read and rebuild the accent
             // more than once, and the background is applied by the theme update below, once the system theme is known

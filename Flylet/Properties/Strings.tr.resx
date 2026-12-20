@@ -725,19 +725,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Çökme günlükleri klasörünü aç</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Noel teması</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Bu pencereyi kar ve ışıklarla süsler. Otomatik, 1 Aralık ile 6 Ocak arasında açar.</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Otomatik</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>Açık</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Kapalı</value>
-  </data>
 </root>

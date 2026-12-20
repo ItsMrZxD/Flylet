@@ -21,7 +21,6 @@ namespace Flylet
 
         private bool _isActive;
         private bool _christmasApplied;
-        private UIManager _uiManager;
 
         public SettingsWindow()
         {
@@ -31,8 +30,6 @@ namespace Flylet
 
             Loaded += (_, _) =>
             {
-                _uiManager = FlyoutHandler.Instance.UIManager;
-                _uiManager.PropertyChanged += OnUIManagerPropertyChanged;
                 // The app switching between light and dark decides whether this window must pin dark itself
                 ThemeManager.Current.ActualApplicationThemeChanged += (_, _) => UpdateChristmasRequestedTheme();
                 UpdateChristmasTheme();
@@ -153,52 +150,29 @@ namespace Flylet
             return result;
         }
 
-        private void OnUIManagerPropertyChanged(object sender, PropertyChangedEventArgs e)
-        {
-            if (e.PropertyName == nameof(UIManager.IsChristmasThemeActive))
-            {
-                UpdateChristmasTheme();
-            }
-        }
-
         /// <summary>
         /// Dresses this window, and only this window, for Christmas. The brushes go straight into the window's own
         /// resources so they beat the app-wide theme, and the window is pinned to the dark theme the palette is made for.
         /// </summary>
         private void UpdateChristmasTheme()
         {
-            bool on = _uiManager?.IsChristmasThemeActive ?? false;
+            ChristmasLayer.Visibility = Visibility.Visible;
+            ChristmasBackdrop.Visibility = Visibility.Visible;
+            UpdateBackdrop(IsVisible);
 
-            ChristmasLayer.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
-            ChristmasBackdrop.Visibility = ChristmasLayer.Visibility;
-            UpdateBackdrop(on && IsVisible);
-
-            if (on == _christmasApplied)
+            if (_christmasApplied)
                 return;
 
-            _christmasApplied = on;
+            _christmasApplied = true;
 
-            if (on)
+            foreach (DictionaryEntry entry in ChristmasResources.Value)
             {
-                foreach (DictionaryEntry entry in ChristmasResources.Value)
-                {
-                    Resources[entry.Key] = entry.Value;
-                }
-
-                UpdateChristmasRequestedTheme();
-                // The window style might not read the page background key, so set it on the window too
-                Background = Resources[ChristmasBackgroundKey] as Brush;
+                Resources[entry.Key] = entry.Value;
             }
-            else
-            {
-                foreach (DictionaryEntry entry in ChristmasResources.Value)
-                {
-                    Resources.Remove(entry.Key);
-                }
 
-                UpdateChristmasRequestedTheme();
-                ClearValue(BackgroundProperty);
-            }
+            UpdateChristmasRequestedTheme();
+            // The window style might not read the page background key, so set it on the window too
+            Background = Resources[ChristmasBackgroundKey] as Brush;
         }
 
         /// <summary>
@@ -225,9 +199,6 @@ namespace Flylet
                 Workarounds.RenderLoopFix.ApplyFix();
                 _isActive = true;
             }
-
-            // Automatic follows the calendar, so a window left open past a date change catches up when it's used again
-            UpdateChristmasTheme();
 
             base.OnActivated(e);
         }

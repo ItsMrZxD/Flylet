@@ -725,19 +725,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Åpne mappen med krasjlogger</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Juletema</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Pynter dette vinduet med snø og lys. Automatisk slår det på fra 1. desember til 6. januar.</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Automatisk</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>På</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Av</value>
-  </data>
 </root>

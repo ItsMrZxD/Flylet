@@ -725,19 +725,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Abrir pasta de registos de falhas</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Tema de Natal</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Decora esta janela com neve e luzes. Automático liga-o de 1 de dezembro a 6 de janeiro.</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Automático</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>Ativado</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Desativado</value>
-  </data>
 </root>

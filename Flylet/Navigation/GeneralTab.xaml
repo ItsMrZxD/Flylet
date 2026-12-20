@@ -19,7 +19,7 @@
                     <ui:ToggleSwitch controls:ChristmasOverlay.Stocking="3" Header="{x:Static resx:Strings.Settings_RunAtStartup}" IsOn="{Binding RunAtStartup}"
                                      OnContent="{x:Static resx:Strings.Settings_On}"
                                      OffContent="{x:Static resx:Strings.Settings_Off}" />
-                    <ComboBox ItemsSource="{x:Static helpers:LocalizationHelper.SupportedLanguages}"
+                    <ComboBox controls:ChristmasOverlay.Stocking="8" ItemsSource="{x:Static helpers:LocalizationHelper.SupportedLanguages}"
                               SelectedItem="{Binding Path=(helpers:LocalizationHelper.CurrentLanguage)}"
                               MinWidth="240" HorizontalAlignment="Left">
                         <ui:ControlHelper.Header>
@@ -30,15 +30,6 @@
                             </ui:SimpleStackPanel>
                         </ui:ControlHelper.Header>
                     </ComboBox>
-                    <ui:SimpleStackPanel Spacing="4">
-                        <ComboBox controls:ChristmasOverlay.Stocking="8" ui:ControlHelper.Header="{x:Static resx:Strings.Settings_SeasonalTheme}"
-                                  ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"
-                                  ItemsSource="{toolkit:EnumValues Type=corehelpers:SeasonalThemeMode}"
-                                  SelectedItem="{Binding UIManager.SeasonalThemeMode}"
-                                  MinWidth="240" HorizontalAlignment="Left" />
-                        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
-                                   Text="{x:Static resx:Strings.Settings_SeasonalThemeDescription}" />
-                    </ui:SimpleStackPanel>
                     <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_TrayIconEnabled}"
                                      IsOn="{Binding UIManager.TrayIconEnabled}"
                                      OnContent="{x:Static resx:Strings.Settings_On}"

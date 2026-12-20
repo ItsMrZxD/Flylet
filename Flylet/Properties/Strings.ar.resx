@@ -725,19 +725,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>فتح مجلد سجلات الأعطال</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>سمة عيد الميلاد</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>يضيف الثلج والأضواء إلى هذه النافذة. الوضع التلقائي يشغّلها من 1 ديسمبر إلى 6 يناير.</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>تلقائي</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>تشغيل</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>‏‏إيقاف التشغيل</value>
-  </data>
 </root>

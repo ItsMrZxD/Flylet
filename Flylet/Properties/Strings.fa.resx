@@ -725,19 +725,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>باز کردن پوشه گزارش‌های خرابی</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>پوسته کریسمس</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>به این پنجره برف و چراغ اضافه می‌کند. حالت خودکار آن را از ۱ دسامبر تا ۶ ژانویه روشن می‌کند.</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>خودکار</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>روشن</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>خاموش</value>
-  </data>
 </root>

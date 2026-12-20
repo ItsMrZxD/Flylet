@@ -725,19 +725,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>פתח את תיקיית יומני הקריסה</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>ערכת נושא לחג המולד</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>מקשט את החלון הזה בשלג ובאורות. אוטומטי מפעיל אותה מ-1 בדצמבר עד 6 בינואר.</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>אוטומטי</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>‏‏פועל</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>‏‏כבוי</value>
-  </data>
 </root>

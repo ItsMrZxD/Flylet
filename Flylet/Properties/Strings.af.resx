@@ -725,19 +725,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Open omvalloglêergids</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Kersfees-tema</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Voeg sneeu en liggies by hierdie venster. Outomaties skakel dit aan van 1 Desember tot 6 Januarie.</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Outomaties</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>Aan</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Af</value>
-  </data>
 </root>

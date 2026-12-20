@@ -95,7 +95,6 @@ namespace Flylet.Helpers
 
         public const bool UseLessMemory = false;
 
-        public const SeasonalThemeMode SeasonalThemeMode = Flylet.Core.Helpers.SeasonalThemeMode.Auto;
 
         public static MediaCardLayout MediaCardLayout => MediaCardLayout.Classic;
 

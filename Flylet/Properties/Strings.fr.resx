@@ -725,19 +725,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Ouvrir le dossier des journaux de plantage</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Thème de Noël</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Décore cette fenêtre de neige et de guirlandes. Automatique l’active du 1er décembre au 6 janvier.</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Automatique</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>Activé</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Désactivé</value>
-  </data>
 </root>

@@ -725,19 +725,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>開啟當機記錄資料夾</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>聖誕主題</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>為此視窗加上雪花和燈飾。「自動」會在 12 月 1 日至 1 月 6 日期間開啟。</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>自動</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>開啟</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>關閉</value>
-  </data>
 </root>

@@ -725,19 +725,4 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>クラッシュ ログのフォルダーを開く</value>
   </data>
-  <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>クリスマス テーマ</value>
-  </data>
-  <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>このウィンドウを雪とライトで飾ります。[自動] では 12 月 1 日から 1 月 6 日までオンになります。</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>自動</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>オン</value>
-  </data>
-  <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>オフ</value>
-  </data>
 </root>
