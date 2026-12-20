@@ -18,7 +18,7 @@
     <!-- Settings > Flyouts: which flyouts Flylet replaces and their options, where they show up, how long they stay -->
     <controls:ScrollViewerEx VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="20,10" MaxWidth="760" HorizontalAlignment="Left">
-            <GroupBox Header="{x:Static resx:Strings.Settings_Modules_Audio}">
+            <GroupBox controls:ChristmasOverlay.Stocking="2" Header="{x:Static resx:Strings.Settings_Modules_Audio}">
                 <ui:SimpleStackPanel Spacing="10">
                     <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_EnableModule_Audio}"
                                      IsOn="{Binding AudioFlyoutHelper.IsEnabled}"
@@ -49,7 +49,7 @@
 
             <GroupBox Header="{x:Static resx:Strings.Settings_Modules_Brightness}">
                 <ui:SimpleStackPanel Spacing="10">
-                    <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_EnableModule_Brightness}"
+                    <ui:ToggleSwitch controls:ChristmasOverlay.Stocking="6" Header="{x:Static resx:Strings.Settings_EnableModule_Brightness}"
                                      IsOn="{Binding BrightnessFlyoutHelper.IsEnabled}"
                                      OnContent="{x:Static resx:Strings.Settings_On}"
                                      OffContent="{x:Static resx:Strings.Settings_Off}" />
@@ -110,7 +110,7 @@
 
             <GroupBox Header="{x:Static resx:Strings.Settings_Modules_LockKeys}">
                 <ui:SimpleStackPanel Spacing="10">
-                    <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_EnableModule_LockKeys}"
+                    <ui:ToggleSwitch controls:ChristmasOverlay.Stocking="9" Header="{x:Static resx:Strings.Settings_EnableModule_LockKeys}"
                                      IsOn="{Binding LockKeysFlyoutHelper.IsEnabled}"
                                      OnContent="{x:Static resx:Strings.Settings_On}"
                                      OffContent="{x:Static resx:Strings.Settings_Off}" />
@@ -187,7 +187,7 @@
                         </toolkitControls:SimpleWrapPanel>
                     </ui:SimpleStackPanel>
                     <!-- Moves a dragged flyout back to its spot; this used to be a button on the flyout's top bar -->
-                    <Button Style="{DynamicResource ButtonRevealStyle}"
+                    <Button controls:ChristmasOverlay.Stocking="5" Style="{DynamicResource ButtonRevealStyle}"
                             Content="{x:Static resx:Strings.Settings_AlignFlyout}"
                             Command="{x:Static utils:CommonCommands.AlignOnScreenFlyoutToDefaultPosition}" />
 

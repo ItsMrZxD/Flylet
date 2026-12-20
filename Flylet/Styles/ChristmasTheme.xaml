@@ -3,29 +3,29 @@
     <!-- The settings window's Christmas look. SettingsWindow copies these keys into its own resources while the
          theme is on, so they cover that window only and never reach the flyouts or the preview cards -->
 
-    <!-- Night sky into pine -->
-    <LinearGradientBrush x:Key="ApplicationPageBackgroundThemeBrush" StartPoint="0,0" EndPoint="0.35,1">
-        <GradientStop Color="#0A1B2A" Offset="0" />
-        <GradientStop Color="#0F2F2A" Offset="0.65" />
-        <GradientStop Color="#154236" Offset="1" />
+    <!-- Night sky, ending in the sky colour of the snowy hills picture at the bottom (ChristmasScenery.png) -->
+    <LinearGradientBrush x:Key="ApplicationPageBackgroundThemeBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#070D18" Offset="0" />
+        <GradientStop Color="#0B192F" Offset="0.55" />
+        <GradientStop Color="#0B192F" Offset="1" />
     </LinearGradientBrush>
 
-    <!-- Tabs: snow-white text, a berry-red marker under the selected one -->
+    <!-- Tabs: snow-white text, a candy-cane red marker under the selected one -->
     <SolidColorBrush x:Key="PivotHeaderItemForegroundSelected" Color="#F6FAFF" />
     <SolidColorBrush x:Key="PivotHeaderItemForegroundSelectedPointerOver" Color="#FFFFFF" />
     <SolidColorBrush x:Key="PivotHeaderItemForegroundSelectedPressed" Color="#E6EEF6" />
-    <SolidColorBrush x:Key="PivotHeaderItemForegroundUnselected" Color="#9FB8B0" />
-    <SolidColorBrush x:Key="PivotHeaderItemForegroundUnselectedPointerOver" Color="#D7E6E0" />
-    <SolidColorBrush x:Key="PivotHeaderItemForegroundUnselectedPressed" Color="#BCD0C8" />
-    <SolidColorBrush x:Key="PivotHeaderItemSelectedPipeFill" Color="#E0414A" />
+    <SolidColorBrush x:Key="PivotHeaderItemForegroundUnselected" Color="#A9B6C8" />
+    <SolidColorBrush x:Key="PivotHeaderItemForegroundUnselectedPointerOver" Color="#D9E2EE" />
+    <SolidColorBrush x:Key="PivotHeaderItemForegroundUnselectedPressed" Color="#BCC8D8" />
+    <SolidColorBrush x:Key="PivotHeaderItemSelectedPipeFill" Color="#D32F2F" />
 
-    <!-- Switches: pine green when on -->
-    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#2FA463" />
-    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#3DB874" />
-    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#258A52" />
+    <!-- Switches: candy-cane red when on -->
+    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#D32F2F" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#E04848" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#B02525" />
 
-    <!-- Links: a pale holly green that reads on the dark gradient -->
-    <SolidColorBrush x:Key="HyperlinkButtonForeground" Color="#8FE0B0" />
-    <SolidColorBrush x:Key="HyperlinkButtonForegroundPointerOver" Color="#B8F0CF" />
-    <SolidColorBrush x:Key="HyperlinkButtonForegroundPressed" Color="#6CC992" />
+    <!-- Links: a soft red that reads on the night sky -->
+    <SolidColorBrush x:Key="HyperlinkButtonForeground" Color="#FF9C94" />
+    <SolidColorBrush x:Key="HyperlinkButtonForegroundPointerOver" Color="#FFBDB7" />
+    <SolidColorBrush x:Key="HyperlinkButtonForegroundPressed" Color="#F07A70" />
 </ResourceDictionary>

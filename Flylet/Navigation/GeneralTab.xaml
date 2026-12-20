@@ -16,7 +16,7 @@
         <StackPanel Margin="20,10" MaxWidth="760" HorizontalAlignment="Left">
             <GroupBox Header="{x:Static resx:Strings.Settings_Behavior}">
                 <ui:SimpleStackPanel Spacing="10">
-                    <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_RunAtStartup}" IsOn="{Binding RunAtStartup}"
+                    <ui:ToggleSwitch controls:ChristmasOverlay.Stocking="3" Header="{x:Static resx:Strings.Settings_RunAtStartup}" IsOn="{Binding RunAtStartup}"
                                      OnContent="{x:Static resx:Strings.Settings_On}"
                                      OffContent="{x:Static resx:Strings.Settings_Off}" />
                     <ComboBox ItemsSource="{x:Static helpers:LocalizationHelper.SupportedLanguages}"
@@ -31,7 +31,7 @@
                         </ui:ControlHelper.Header>
                     </ComboBox>
                     <ui:SimpleStackPanel Spacing="4">
-                        <ComboBox ui:ControlHelper.Header="{x:Static resx:Strings.Settings_SeasonalTheme}"
+                        <ComboBox controls:ChristmasOverlay.Stocking="8" ui:ControlHelper.Header="{x:Static resx:Strings.Settings_SeasonalTheme}"
                                   ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"
                                   ItemsSource="{toolkit:EnumValues Type=corehelpers:SeasonalThemeMode}"
                                   SelectedItem="{Binding UIManager.SeasonalThemeMode}"
@@ -64,7 +64,7 @@
                                             Converter={StaticResource IndexToVisibilityConverter}}">
                         <TextBlock Margin="0,5" Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}"
                                    TextWrapping="Wrap" Text="{x:Static resx:Strings.Settings_DefaultFlyoutWarningMessage}" />
-                        <Button Content="{x:Static resx:Strings.ExitItemDescription}"
+                        <Button controls:ChristmasOverlay.Stocking="4" Content="{x:Static resx:Strings.ExitItemDescription}"
                                 Command="{x:Static utils:CommonCommands.ExitAppCommand}" />
                     </ui:SimpleStackPanel>
                 </ui:SimpleStackPanel>
@@ -92,7 +92,7 @@
                     <ui:SimpleStackPanel Orientation="Horizontal" Spacing="14">
                         <Image Source="/Assets/Images/Flylet_128.png" Height="64" />
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="{x:Static local:Program.AppName}" />
+                            <TextBlock controls:ChristmasOverlay.Stocking="10" Style="{DynamicResource SubtitleTextBlockStyle}" Text="{x:Static local:Program.AppName}" />
                             <TextBlock>
                                 <Run Text="{x:Static resx:Strings.About_Version}" />
                                 <Bold>

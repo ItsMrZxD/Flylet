@@ -52,6 +52,7 @@ namespace Flylet
             bool on = _uiManager?.IsChristmasThemeActive ?? false;
 
             ChristmasLayer.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+            ChristmasBackdrop.Visibility = ChristmasLayer.Visibility;
 
             if (on == _christmasApplied)
                 return;

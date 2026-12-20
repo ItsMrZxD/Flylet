@@ -45,6 +45,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Images\ChristmasScenery.png" />
+    <None Remove="Assets\Images\Stockings\*.png" />
     <None Remove="Assets\Images\DefaultAudioThumbnail.png" />
     <None Remove="Assets\Images\DefaultImageThumbnail.png" />
     <None Remove="Assets\Images\DefaultVideoThumbnail.png" />
@@ -73,6 +75,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\Images\ChristmasScenery.png" />
+    <Resource Include="Assets\Images\Stockings\*.png" />
     <Resource Include="Assets\Images\DefaultAudioThumbnail.png" />
     <Resource Include="Assets\Images\DefaultImageThumbnail.png" />
     <Resource Include="Assets\Images\DefaultVideoThumbnail.png" />

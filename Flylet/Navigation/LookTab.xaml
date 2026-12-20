@@ -71,7 +71,7 @@
 
         <controls:ScrollViewerEx Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="20,10" MaxWidth="760" HorizontalAlignment="Left">
-                <GroupBox Header="{x:Static resx:Strings.Settings_Appearance}">
+                <GroupBox controls:ChristmasOverlay.Stocking="1" Header="{x:Static resx:Strings.Settings_Appearance}">
                     <ui:SimpleStackPanel Spacing="10">
                         <ui:RadioButtons Header="{x:Static resx:Strings.Settings_FlyoutTheme}"
                                          ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"
@@ -96,7 +96,7 @@
                     </ui:SimpleStackPanel>
                 </GroupBox>
 
-                <GroupBox Header="{x:Static resx:Strings.Settings_Colors}">
+                <GroupBox controls:ChristmasOverlay.Stocking="4" Header="{x:Static resx:Strings.Settings_Colors}">
                     <ui:SimpleStackPanel Spacing="10">
                         <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_UseCustomAccentColor}"
                                          IsOn="{Binding UIManager.UseCustomAccentColor}"
@@ -250,7 +250,7 @@
                                 <Run Text="{Binding Path=UIManager.FlyoutBackgroundImageDim, StringFormat={}{0:#0}%}" />
                             </TextBlock>
                         </ui:SimpleStackPanel>
-                        <Button Content="{x:Static resx:Strings.Settings_FlyoutBackgroundImageAdjust}" HorizontalAlignment="Left"
+                        <Button controls:ChristmasOverlay.Stocking="10" Content="{x:Static resx:Strings.Settings_FlyoutBackgroundImageAdjust}" HorizontalAlignment="Left"
                                 Visibility="{Binding UIManager.UseFlyoutBackgroundImage, Converter={StaticResource BooleanToVisibilityConverter}}"
                                 Click="AdjustFlyoutBackgroundImage_Click" />
                         <!-- Also softens the media card's album background, so it isn't tied to the photo switch -->
@@ -280,7 +280,7 @@
                     </ui:SimpleStackPanel>
                 </GroupBox>
 
-                <GroupBox Header="{x:Static resx:Strings.MediaCard_Header}">
+                <GroupBox controls:ChristmasOverlay.Stocking="7" Header="{x:Static resx:Strings.MediaCard_Header}">
                     <ui:SimpleStackPanel Spacing="10">
                         <ui:RadioButtons Header="{x:Static resx:Strings.MediaCard_Preset}" MaxColumns="2"
                                          ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"
