@@ -36,6 +36,7 @@ namespace Flylet
 
         public override void OnFlyoutOpening()
         {
+            BrightnessManager.RecoverMissingControllers();
             BrightnessManager.RefreshExternalBrightness();
         }
 

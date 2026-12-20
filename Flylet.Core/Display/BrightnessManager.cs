@@ -28,12 +28,7 @@ namespace Flylet.Core.Display
         {
             validWMIBrightnessLevels = GetValidWMIBrightnessLevels();
 
-            if (AreWMIMethodsSupported())
-            {
-                brightnessWatcher = new();
-                brightnessWatcher.Changed += BrightnessWatcher_Changed;
-                brightnessWatcher.Start();
-            }
+            StartWatcherIfSupported();
 
             //BrightnessControllers.Add(new MockBrightnessController());
             //BrightnessControllers.Add(new MockBrightnessController());
@@ -44,6 +39,21 @@ namespace Flylet.Core.Display
             //BrightnessControllers.Add(new MockBrightnessController());
             //BrightnessControllers.Add(new MockBrightnessController());
             //BrightnessControllers.Add(new MockBrightnessController());
+        }
+
+        private void StartWatcherIfSupported()
+        {
+            if (!AreWMIMethodsSupported())
+                return;
+
+            if (brightnessWatcher == null)
+            {
+                brightnessWatcher = new();
+                brightnessWatcher.Changed += BrightnessWatcher_Changed;
+            }
+
+            // Starting a watcher that's already running is a no-op
+            brightnessWatcher.Start();
         }
 
         public static void Initialize()
@@ -59,9 +69,8 @@ namespace Flylet.Core.Display
             {
                 HasInitialized = true;
 
-                // Suspend stopped it when the module was turned off; the constructor only starts it once.
-                // Starting a watcher that's already running is a no-op
-                brightnessWatcher?.Start();
+                // Suspend stopped it when the module was turned off; the constructor only starts it once
+                StartWatcherIfSupported();
 
                 foreach (var displayMonitor in DisplayManager.Instance.DisplayMonitors)
                 {
@@ -88,6 +97,57 @@ namespace Flylet.Core.Display
             }
 
             Instance.HasInitialized = false;
+        }
+
+        private long lastRecoveryTick = long.MinValue;
+        private const long RecoveryIntervalMs = 5000;
+
+        /// <summary>
+        /// Called as the flyout opens. If no display has a slider, looks again instead of showing an empty card.
+        /// </summary>
+        /// <remarks>
+        /// Two things can leave the list empty for good: Windows' brightness service not being ready yet when Flylet
+        /// starts with Windows, and a built-in display that isn't recognised as internal. Both are checked again here,
+        /// at most every few seconds because the WMI queries are slow.
+        /// </remarks>
+        public static void RecoverMissingControllers()
+        {
+            var self = Instance;
+            if (self == null || !self.HasInitialized || self.BrightnessControllers.Count > 0)
+                return;
+
+            long now = Environment.TickCount64;
+            if (now - self.lastRecoveryTick < RecoveryIntervalMs)
+                return;
+
+            self.lastRecoveryTick = now;
+
+            // The first read, at startup, may have come before WMI was ready
+            if (!self.AreWMIMethodsSupported())
+            {
+                self.validWMIBrightnessLevels = self.GetValidWMIBrightnessLevels();
+                self.StartWatcherIfSupported();
+            }
+
+            var monitors = DisplayManager.Instance?.DisplayMonitors;
+            if (monitors == null)
+                return;
+
+            foreach (var displayMonitor in monitors.ToList())
+            {
+                MakeBrightnessControllersForDisplayMonitor(displayMonitor);
+            }
+
+            // Windows offers a WMI brightness control only for a panel it can dim itself, so if one is there and
+            // nothing else was found, the built-in display wasn't recognised as internal: give it the slider
+            if (self.BrightnessControllers.Count == 0 && self.AreWMIMethodsSupported())
+            {
+                var target = DisplayManager.Instance.PrimaryDisplayMonitor ?? monitors.FirstOrDefault();
+                if (target != null)
+                {
+                    self.MakeDefaultBrightnessController(target);
+                }
+            }
         }
 
         private int isRefreshing;

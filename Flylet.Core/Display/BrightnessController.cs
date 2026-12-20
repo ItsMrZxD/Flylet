@@ -98,8 +98,7 @@ namespace Flylet.Core.Display
     {
         internal BuiltInDisplayBrightnessController(byte[] levels)
         {
-            Maximum = levels.Length - 1;
-            Minimum = levels[0];
+            (Minimum, Maximum) = BrightnessLevels.GetRange(levels);
         }
 
         internal override double GetBrightness()
