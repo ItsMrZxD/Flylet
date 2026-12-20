@@ -38,7 +38,10 @@ namespace Flylet.Controls
 
         private static readonly Brush[] FlakeBrushes = CreateFlakeBrushes();
         private static readonly Brush[] BulbBrushes = CreateBulbBrushes();
-        private static readonly Brush[] GlowBrushes = CreateGlowBrushes();
+        // Each bulb's glow at every brightness step: drawing it with PushOpacity instead would render each bulb
+        // through its own temporary layer on every frame, and the graphics driver keeps the memory those take
+        private const int GlowLevels = 64;
+        private static readonly Brush[][] GlowBrushes = CreateGlowBrushes();
         private static readonly Pen WirePen = CreateWirePen();
 
         private struct Flake
@@ -108,6 +111,10 @@ namespace Flylet.Controls
         private double lastTick;
         private double lastWidth;
         private bool ticking;
+
+        // Everything is drawn into this and the element only shows it, so a frame updates it without a layout pass,
+        // and emptying it as the window hides lets go of every brush, picture and shape the last frame used
+        private readonly DrawingGroup scene = new();
 
         /// <summary>
         /// Hangs a stocking (design 1-10) on a settings element while the Christmas theme is on: on the last letter of
@@ -276,7 +283,7 @@ namespace Flylet.Controls
 
         private void StartTicking()
         {
-            InvalidateVisual();
+            Redraw();
 
             if (ticking || !MotionAllowed)
                 return;
@@ -289,6 +296,10 @@ namespace Flylet.Controls
 
         private void StopTicking()
         {
+            // Hidden (the settings window only hides when closed): an empty scene keeps nothing alive.
+            // Also without motion, where nothing ticks but the scene was drawn once
+            using (scene.Open()) { }
+
             if (!ticking)
                 return;
 
@@ -313,7 +324,7 @@ namespace Flylet.Controls
 
             lastTick = now;
             Advance(Math.Min(dt, 0.25));
-            InvalidateVisual();
+            Redraw();
         }
 
         private void Advance(double dt)
@@ -374,6 +385,26 @@ namespace Flylet.Controls
         }
 
         protected override void OnRender(DrawingContext dc)
+        {
+            dc.DrawDrawing(scene);
+        }
+
+        protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)
+        {
+            base.OnRenderSizeChanged(sizeInfo);
+            if (IsVisible)
+            {
+                Redraw();
+            }
+        }
+
+        private void Redraw()
+        {
+            using var dc = scene.Open();
+            DrawScene(dc);
+        }
+
+        private void DrawScene(DrawingContext dc)
         {
             double width = ActualWidth;
             double height = ActualHeight;
@@ -479,9 +510,8 @@ namespace Flylet.Controls
 
                     dc.PushTransform(new TranslateTransform(x, y));
                     dc.PushTransform(new RotateTransform(angle));
-                    dc.PushOpacity(glow);
-                    dc.DrawEllipse(GlowBrushes[color], null, new Point(0, 8.5), 12, 12);
-                    dc.Pop();
+                    var glowBrush = GlowBrushes[color][(int)Math.Round(glow * (GlowLevels - 1))];
+                    dc.DrawEllipse(glowBrush, null, new Point(0, 8.5), 12, 12);
                     dc.DrawRectangle(SocketBrush, null, new Rect(-2.1, -0.5, 4.2, 4));
                     dc.DrawGeometry(BulbBrushes[color], null, BulbShape);
                     dc.DrawEllipse(HighlightBrush, null, new Point(-1.3, 7.2), 0.8, 1.9);
@@ -553,17 +583,23 @@ namespace Flylet.Controls
         private static Color Mix(Color a, Color b, double t) => Color.FromRgb(
             (byte)(a.R + (b.R - a.R) * t), (byte)(a.G + (b.G - a.G) * t), (byte)(a.B + (b.B - a.B) * t));
 
-        private static Brush[] CreateGlowBrushes()
+        private static Brush[][] CreateGlowBrushes()
         {
-            var brushes = new Brush[BulbColors.Length];
+            // The glow's opacity multiplied into its colours: the same picture as PushOpacity on the one ellipse
+            var brushes = new Brush[BulbColors.Length][];
             for (int i = 0; i < brushes.Length; i++)
             {
                 var c = BulbColors[i];
-                var brush = new RadialGradientBrush(
-                    Color.FromArgb(0x90, c.R, c.G, c.B),
-                    Color.FromArgb(0x00, c.R, c.G, c.B));
-                brush.Freeze();
-                brushes[i] = brush;
+                brushes[i] = new Brush[GlowLevels];
+                for (int level = 0; level < GlowLevels; level++)
+                {
+                    double opacity = level / (double)(GlowLevels - 1);
+                    var brush = new RadialGradientBrush(
+                        Color.FromArgb((byte)Math.Round(0x90 * opacity), c.R, c.G, c.B),
+                        Color.FromArgb(0x00, c.R, c.G, c.B));
+                    brush.Freeze();
+                    brushes[i][level] = brush;
+                }
             }
             return brushes;
         }

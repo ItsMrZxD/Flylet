@@ -23,17 +23,11 @@
         </Grid.RowDefinitions>
 
         <!-- Snowy hills and pines behind the content, full width at the bottom, its sky fading into the window's.
-             Shown only while the Christmas theme is on -->
+             Shown only while the Christmas theme is on. The picture (with its fade baked in) is loaded in code
+             while the window is open and let go when it closes: it's 2000 px wide, about 5 MB decoded -->
         <Image x:Name="ChristmasBackdrop" x:FieldModifier="private" Grid.RowSpan="3" Visibility="Collapsed"
-               Source="/Assets/Images/OverpricedStuff/overpriced-stuff-11.png" Stretch="Uniform" VerticalAlignment="Bottom"
-               IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality">
-            <Image.OpacityMask>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                    <GradientStop Color="Transparent" Offset="0" />
-                    <GradientStop Color="Black" Offset="0.35" />
-                </LinearGradientBrush>
-            </Image.OpacityMask>
-        </Image>
+               Stretch="Uniform" VerticalAlignment="Bottom"
+               IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality" />
 
         <!-- Sits in the title bar area, so it must not catch the clicks that drag the window -->
         <StackPanel Orientation="Horizontal" Height="32" Margin="16,0,0,0" IsHitTestVisible="False">
