@@ -25,7 +25,7 @@
         <!-- Snowy hills and pines behind the content, full width at the bottom, its sky fading into the window's.
              Shown only while the Christmas theme is on -->
         <Image x:Name="ChristmasBackdrop" x:FieldModifier="private" Grid.RowSpan="3" Visibility="Collapsed"
-               Source="/Assets/Images/ChristmasScenery.png" Stretch="Uniform" VerticalAlignment="Bottom"
+               Source="/Assets/Images/OverpricedStuff/overpriced-stuff-11.png" Stretch="Uniform" VerticalAlignment="Bottom"
                IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality">
             <Image.OpacityMask>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">

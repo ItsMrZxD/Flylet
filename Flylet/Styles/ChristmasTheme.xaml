@@ -3,7 +3,7 @@
     <!-- The settings window's Christmas look. SettingsWindow copies these keys into its own resources while the
          theme is on, so they cover that window only and never reach the flyouts or the preview cards -->
 
-    <!-- Night sky, ending in the sky colour of the snowy hills picture at the bottom (ChristmasScenery.png) -->
+    <!-- Night sky, ending in the sky colour of the snowy hills picture at the bottom (OverpricedStuff/overpriced-stuff-11.png) -->
     <LinearGradientBrush x:Key="ApplicationPageBackgroundThemeBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#070D18" Offset="0" />
         <GradientStop Color="#0B192F" Offset="0.55" />

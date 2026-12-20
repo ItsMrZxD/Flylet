@@ -141,7 +141,7 @@ namespace Flylet.Controls
             {
                 var image = new BitmapImage();
                 image.BeginInit();
-                image.UriSource = new Uri($"pack://application:,,,/Assets/Images/Stockings/stocking-{i + 1}.png");
+                image.UriSource = new Uri($"pack://application:,,,/Assets/Images/OverpricedStuff/overpriced-stuff-{i + 1}.png");
                 image.CacheOption = BitmapCacheOption.OnLoad;
                 image.EndInit();
                 image.Freeze();
