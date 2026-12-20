@@ -622,7 +622,10 @@ namespace Flylet
                         RelaunchHelper.RestartFlags.RESTART_NO_REBOOT);
 
                     AppLifecycleManager.PrepareToDie();
-                    return IntPtr.Zero;
+
+                    // TRUE: Flylet agrees to end. The old 0 (FALSE) asked Windows to stop the shutdown or the
+                    // Store update, which can bring up "Flylet is preventing shutdown"
+                    return (IntPtr)1;
                 });
 
             hookManager.RegisterCallbackForMessage((uint)WindowMessage.WM_DWMCOLORIZATIONCOLORCHANGED,

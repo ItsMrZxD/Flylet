@@ -398,7 +398,16 @@ namespace Flylet.Controls
 
             dc.DrawRectangle(CandyCaneBrush, null, new Rect(0, 0, width, CandyCaneHeight));
             DrawLights(dc, width, time);
-            DrawStockings(dc, time);
+
+            // A picture that won't load must cost the stockings, not the app (an error in OnRender ends Flylet)
+            try
+            {
+                DrawStockings(dc, time);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"{nameof(ChristmasOverlay)}: {ex.Message}");
+            }
         }
 
         private const double CandyCaneHeight = 5;

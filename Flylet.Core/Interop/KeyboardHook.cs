@@ -170,10 +170,12 @@ namespace Flylet.Core.Interop
                         if (down)
                         {
                             var state = new KeyHookState((GetKeyState(vkcode) & 1) != 0, ReadModifiers());
+                            // These run later on the UI thread, outside this try: a listener's error would end Flylet
                             dispatcher.BeginInvoke(() =>
                             {
                                 CurrentKey = key;
-                                keyDown?.Invoke(key, vkcode, state);
+                                try { keyDown?.Invoke(key, vkcode, state); }
+                                catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"{nameof(KeyboardHook)}: {ex.Message}"); }
                             });
                         }
                         else
@@ -181,7 +183,8 @@ namespace Flylet.Core.Interop
                             dispatcher.BeginInvoke(() =>
                             {
                                 CurrentKey = null;
-                                keyUp?.Invoke(key, vkcode);
+                                try { keyUp?.Invoke(key, vkcode); }
+                                catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"{nameof(KeyboardHook)}: {ex.Message}"); }
                             });
                         }
                     }

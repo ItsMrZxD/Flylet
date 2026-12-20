@@ -110,18 +110,16 @@ namespace Flylet.Core.Display
 
             try
             {
+                // using: the early return used to skip the Dispose calls
                 var s = new ManagementScope("root\\WMI");
                 var q = new SelectQuery("WmiMonitorBrightness");
-                var mos = new ManagementObjectSearcher(s, q);
-                var moc = mos.Get();
+                using var mos = new ManagementObjectSearcher(s, q);
+                using var moc = mos.Get();
 
                 foreach (var managementBaseObject in moc)
                 {
                     return Convert.ToDouble(managementBaseObject.GetPropertyValue("CurrentBrightness"));
                 }
-
-                moc.Dispose();
-                mos.Dispose();
             }
             catch { }
 

@@ -16,13 +16,10 @@ namespace Flylet.UI
 
         private static bool ReadDWord(string valueName)
         {
-            var regkey = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(PersonalizeKey);
-            if (regkey == null)
-            {
-                return false;
-            }
+            using var regkey = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(PersonalizeKey);
 
-            return (int)regkey.GetValue(valueName, 0) > 0;
+            // A value that isn't a DWORD (a theme tool can write one) reads as dark instead of throwing at startup
+            return regkey?.GetValue(valueName, 0) is int value && value > 0;
         }
 
         public static void Initialize()
@@ -34,7 +31,8 @@ namespace Flylet.UI
                 var query = new WqlEventQuery(string.Format("SELECT * FROM RegistryValueChangeEvent WHERE Hive='HKEY_USERS' AND KeyPath='{0}\\\\{1}' AND ValueName='{2}'",
                 currentUser.User.Value, PersonalizeKey.Replace("\\", "\\\\"), SysThemeValueName));
 
-                ManagementEventWatcher watcher = new(query);
+                // Kept in a field: a watcher only a local holds can be collected, and theme changes stop arriving
+                watcher = new(query);
 
                 watcher.EventArrived += new EventArrivedEventHandler(HandleEvent);
 
@@ -46,9 +44,19 @@ namespace Flylet.UI
             }
         }
 
+        private static ManagementEventWatcher watcher;
+
+        // Runs on a WMI thread, where an exception (an odd registry value, for example) would end Flylet
         private static void HandleEvent(object sender, EventArrivedEventArgs e)
         {
-            UpdateTheme();
+            try
+            {
+                UpdateTheme();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"{nameof(SystemTheme)}: " + ex.Message);
+            }
         }
 
         private static void UpdateTheme()

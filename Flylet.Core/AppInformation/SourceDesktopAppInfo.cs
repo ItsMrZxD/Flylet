@@ -83,15 +83,20 @@ namespace Flylet.Core.AppInformation
                 catch { }
 
                 // A blank picture when the program's icon can't be read
-                bitmap ??= new Bitmap(16, 16);
-                using (bitmap)
+                // This method is async void: an error here would reach the UI thread and end Flylet
+                try
                 {
-                    MemoryStream memoryStream = new();
-                    bitmap.Save(memoryStream, ImageFormat.Png);
-                    memoryStream.Seek(0, SeekOrigin.Begin);
+                    bitmap ??= new Bitmap(16, 16);
+                    using (bitmap)
+                    {
+                        MemoryStream memoryStream = new();
+                        bitmap.Save(memoryStream, ImageFormat.Png);
+                        memoryStream.Seek(0, SeekOrigin.Begin);
 
-                    LogoStream = memoryStream;
+                        LogoStream = memoryStream;
+                    }
                 }
+                catch { }
             });
 
             InfoFetched?.Invoke(this, null);
