@@ -230,7 +230,14 @@ namespace Flylet
                 if (!forceQueue && dispatcher.CheckAccess())
                     action();
                 else
-                    dispatcher.BeginInvoke(action);
+                {
+                    // A queued action runs later, outside this try; a removed device would end the process
+                    dispatcher.BeginInvoke(() =>
+                    {
+                        try { action(); }
+                        catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"{nameof(AudioFlyoutHelper)}: {ex.Message}"); }
+                    });
+                }
             }
             catch (Exception ex)
             {
