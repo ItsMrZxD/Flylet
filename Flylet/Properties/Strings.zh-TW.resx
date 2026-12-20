@@ -726,18 +726,18 @@
     <value>開啟當機記錄資料夾</value>
   </data>
   <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Christmas theme</value>
+    <value>聖誕主題</value>
   </data>
   <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Dresses this window with snow and lights. Automatic turns it on from December 1 to January 6.</value>
+    <value>為此視窗加上雪花和燈飾。「自動」會在 12 月 1 日至 1 月 6 日期間開啟。</value>
   </data>
   <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Automatic</value>
+    <value>自動</value>
   </data>
   <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>On</value>
+    <value>開啟</value>
   </data>
   <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Off</value>
+    <value>關閉</value>
   </data>
 </root>

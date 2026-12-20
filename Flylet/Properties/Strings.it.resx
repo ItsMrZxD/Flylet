@@ -726,18 +726,18 @@
     <value>Apri la cartella dei log degli arresti anomali</value>
   </data>
   <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Christmas theme</value>
+    <value>Tema natalizio</value>
   </data>
   <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Dresses this window with snow and lights. Automatic turns it on from December 1 to January 6.</value>
+    <value>Decora questa finestra con neve e luci. Automatico lo attiva dal 1° dicembre al 6 gennaio.</value>
   </data>
   <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Automatic</value>
+    <value>Automatico</value>
   </data>
   <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>On</value>
+    <value>Attivato</value>
   </data>
   <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Off</value>
+    <value>Disattivato</value>
   </data>
 </root>

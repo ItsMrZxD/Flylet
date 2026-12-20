@@ -726,18 +726,18 @@
     <value>Відкрити теку з журналами збоїв</value>
   </data>
   <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Christmas theme</value>
+    <value>Різдвяна тема</value>
   </data>
   <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Dresses this window with snow and lights. Automatic turns it on from December 1 to January 6.</value>
+    <value>Прикрашає це вікно снігом і вогниками. «Автоматично» вмикає її з 1 грудня по 6 січня.</value>
   </data>
   <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Automatic</value>
+    <value>Автоматично</value>
   </data>
   <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>On</value>
+    <value>Увімкнуто</value>
   </data>
   <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Off</value>
+    <value>Вимкнуто</value>
   </data>
 </root>

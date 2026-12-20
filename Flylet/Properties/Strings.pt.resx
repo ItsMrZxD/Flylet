@@ -726,18 +726,18 @@
     <value>Abrir pasta de registos de falhas</value>
   </data>
   <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Christmas theme</value>
+    <value>Tema de Natal</value>
   </data>
   <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Dresses this window with snow and lights. Automatic turns it on from December 1 to January 6.</value>
+    <value>Decora esta janela com neve e luzes. Automático liga-o de 1 de dezembro a 6 de janeiro.</value>
   </data>
   <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Automatic</value>
+    <value>Automático</value>
   </data>
   <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>On</value>
+    <value>Ativado</value>
   </data>
   <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Off</value>
+    <value>Desativado</value>
   </data>
 </root>

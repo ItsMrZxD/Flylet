@@ -726,18 +726,18 @@
     <value>क्रैश लॉग फ़ोल्डर खोलें</value>
   </data>
   <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Christmas theme</value>
+    <value>क्रिसमस थीम</value>
   </data>
   <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Dresses this window with snow and lights. Automatic turns it on from December 1 to January 6.</value>
+    <value>इस विंडो को बर्फ़ और रोशनी से सजाता है। स्वचालित इसे 1 दिसंबर से 6 जनवरी तक चालू रखता है।</value>
   </data>
   <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Automatic</value>
+    <value>स्वचालित</value>
   </data>
   <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>On</value>
+    <value>चालू</value>
   </data>
   <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Off</value>
+    <value>बंद</value>
   </data>
 </root>

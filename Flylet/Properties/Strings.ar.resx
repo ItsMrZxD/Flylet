@@ -726,18 +726,18 @@
     <value>فتح مجلد سجلات الأعطال</value>
   </data>
   <data name="Settings.SeasonalTheme" xml:space="preserve">
-    <value>Christmas theme</value>
+    <value>سمة عيد الميلاد</value>
   </data>
   <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Dresses this window with snow and lights. Automatic turns it on from December 1 to January 6.</value>
+    <value>يضيف الثلج والأضواء إلى هذه النافذة. الوضع التلقائي يشغّلها من 1 ديسمبر إلى 6 يناير.</value>
   </data>
   <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
-    <value>Automatic</value>
+    <value>تلقائي</value>
   </data>
   <data name="Enums.SeasonalThemeMode.On" xml:space="preserve">
-    <value>On</value>
+    <value>تشغيل</value>
   </data>
   <data name="Enums.SeasonalThemeMode.Off" xml:space="preserve">
-    <value>Off</value>
+    <value>‏‏إيقاف التشغيل</value>
   </data>
 </root>

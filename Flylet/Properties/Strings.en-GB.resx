@@ -729,7 +729,7 @@
     <value>Christmas theme</value>
   </data>
   <data name="Settings.SeasonalThemeDescription" xml:space="preserve">
-    <value>Dresses this window with snow and lights. Automatic turns it on from December 1 to January 6.</value>
+    <value>Dresses this window with snow and lights. Automatic turns it on from 1 December to 6 January.</value>
   </data>
   <data name="Enums.SeasonalThemeMode.Auto" xml:space="preserve">
     <value>Automatic</value>
