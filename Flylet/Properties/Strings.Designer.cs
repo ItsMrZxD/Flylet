@@ -1528,6 +1528,51 @@ namespace Flylet.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Christmas theme.
+        /// </summary>
+        public static string Settings_SeasonalTheme {
+            get {
+                return ResourceManager.GetString("Settings.SeasonalTheme", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dresses this window with snow and lights. Automatic turns it on from December 1 to January 6..
+        /// </summary>
+        public static string Settings_SeasonalThemeDescription {
+            get {
+                return ResourceManager.GetString("Settings.SeasonalThemeDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic.
+        /// </summary>
+        public static string Enums_SeasonalThemeMode_Auto {
+            get {
+                return ResourceManager.GetString("Enums.SeasonalThemeMode.Auto", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to On.
+        /// </summary>
+        public static string Enums_SeasonalThemeMode_On {
+            get {
+                return ResourceManager.GetString("Enums.SeasonalThemeMode.On", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Off.
+        /// </summary>
+        public static string Enums_SeasonalThemeMode_Off {
+            get {
+                return ResourceManager.GetString("Enums.SeasonalThemeMode.Off", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Keep on screen.
         /// </summary>
         public static string FlyoutPin {

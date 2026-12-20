@@ -6,6 +6,7 @@
         xmlns:ui="http://schemas.modernwpf.com/2019"
         xmlns:local="clr-namespace:Flylet"
         xmlns:media="clr-namespace:Flylet.UI.Fluent.Media"
+        xmlns:controls="clr-namespace:Flylet.Controls"
         xmlns:navigation="clr-namespace:Flylet.Navigation"
         xmlns:utils="clr-namespace:Flylet.Utilities"
         xmlns:resx="clr-namespace:Flylet.Properties"
@@ -52,5 +53,9 @@
                          VerticalAlignment="Center" HorizontalAlignment="Center" />
             <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{x:Static resx:Strings.Settings_RestartRequired}" />
         </Grid>
+
+        <!-- Snow and lights over everything, clicks pass through. Shown only while the Christmas theme is on -->
+        <controls:ChristmasOverlay x:Name="ChristmasLayer" x:FieldModifier="private" Grid.RowSpan="3"
+                                   IsHitTestVisible="False" Visibility="Collapsed" />
     </Grid>
 </Window>

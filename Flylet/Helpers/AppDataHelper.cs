@@ -1,4 +1,5 @@
 ﻿using Flylet.Controls;
+using Flylet.Core.Helpers;
 using Flylet.Core.Media;
 using Flylet.Core.UI;
 using Flylet.UI;
@@ -322,6 +323,12 @@ namespace Flylet.Helpers
         public static bool UseLessMemory
         {
             get => GetValue(DefaultValuesStore.UseLessMemory);
+            set => SetValue(value);
+        }
+
+        public static SeasonalThemeMode SeasonalThemeMode
+        {
+            get => GetValue(DefaultValuesStore.SeasonalThemeMode);
             set => SetValue(value);
         }
 

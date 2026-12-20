@@ -1,4 +1,5 @@
 ﻿using Flylet.Controls;
+using Flylet.Core.Helpers;
 using Flylet.Core.Media;
 using Flylet.Core.UI;
 using Flylet.UI;
@@ -93,6 +94,8 @@ namespace Flylet.Helpers
         public const bool VolumeMixerExpanded = false;
 
         public const bool UseLessMemory = false;
+
+        public const SeasonalThemeMode SeasonalThemeMode = Flylet.Core.Helpers.SeasonalThemeMode.Auto;
 
         public static MediaCardLayout MediaCardLayout => MediaCardLayout.Classic;
 
