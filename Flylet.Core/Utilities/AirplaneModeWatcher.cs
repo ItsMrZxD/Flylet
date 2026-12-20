@@ -45,9 +45,17 @@ namespace Flylet.Core.Utilities
             return (int)regkey?.GetValue("", 1) == 1;
         }
 
+        // Runs on a WMI thread, where an exception ends the process (a missing registry value, or Flylet closing)
         private void HandleEvent(object sender, EventArrivedEventArgs e)
         {
-            Changed?.Invoke(this, new AirplaneModeChangedEventArgs(GetIsAirplaneModeEnabled()));
+            try
+            {
+                Changed?.Invoke(this, new AirplaneModeChangedEventArgs(GetIsAirplaneModeEnabled()));
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"{nameof(AirplaneModeWatcher)}: " + ex.Message);
+            }
         }
     }
 
