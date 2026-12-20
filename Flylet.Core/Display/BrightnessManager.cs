@@ -99,7 +99,7 @@ namespace Flylet.Core.Display
             Instance.HasInitialized = false;
         }
 
-        private long lastRecoveryTick = long.MinValue;
+        private long nextRecoveryTick;
         private const long RecoveryIntervalMs = 5000;
 
         /// <summary>
@@ -116,11 +116,13 @@ namespace Flylet.Core.Display
             if (self == null || !self.HasInitialized || self.BrightnessControllers.Count > 0)
                 return;
 
+            // Compared as "not before", not as a difference: the old now - long.MinValue overflowed to a negative
+            // number, so this always returned and the slider never came back (found with tools/fake-laptop.ps1)
             long now = Environment.TickCount64;
-            if (now - self.lastRecoveryTick < RecoveryIntervalMs)
+            if (now < self.nextRecoveryTick)
                 return;
 
-            self.lastRecoveryTick = now;
+            self.nextRecoveryTick = now + RecoveryIntervalMs;
 
             // The first read, at startup, may have come before WMI was ready
             if (!self.AreWMIMethodsSupported())
@@ -201,6 +203,15 @@ namespace Flylet.Core.Display
         private static BrightnessController[] CreateBrightnessControllersForDisplayMonitor(DisplayMonitor displayMonitor)
         {
             List<BrightnessController> brightnessControllers = new();
+
+#if FAKE_LAPTOP
+            // A laptop with nothing plugged in: its own screen doesn't answer DDC/CI
+            if (FakeLaptopPanel.IsOn)
+            {
+                FakeLaptopPanel.Log($"DDC/CI asked for {displayMonitor.DeviceName}: no answer");
+                return null;
+            }
+#endif
 
             uint physicalMonitorsCount = 0;
             if (!GetNumberOfPhysicalMonitorsFromHMONITOR(displayMonitor.HMonitor, ref physicalMonitorsCount))
@@ -290,6 +301,11 @@ namespace Flylet.Core.Display
         private byte[] GetValidWMIBrightnessLevels()
         {
             byte[] brightnessLevels = Array.Empty<byte>();
+
+#if FAKE_LAPTOP
+            if (FakeLaptopPanel.IsOn)
+                return FakeLaptopPanel.Levels;
+#endif
 
             try
             {

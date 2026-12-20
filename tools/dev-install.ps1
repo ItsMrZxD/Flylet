@@ -15,12 +15,17 @@
 
 .PARAMETER NoLaunch
     Install without starting the app.
+
+.PARAMETER FakeLaptop
+    Test build with a fake laptop screen for the brightness flyout (tools/fake-laptop.md). Run again without it
+    to get a normal build back.
 #>
 param(
     [ValidateSet('x64', 'x86', 'ARM64')]
     [string]$Platform = 'x64',
     [switch]$NoBuild,
-    [switch]$NoLaunch
+    [switch]$NoLaunch,
+    [switch]$FakeLaptop
 )
 
 $ErrorActionPreference = 'Stop'
@@ -41,7 +46,7 @@ if (-not $NoBuild) {
     if ($env:PATH -notlike "*$dotnet*") { $env:PATH = "$dotnet;$env:PATH" }
 
     # Bundling would build all three platforms, which a local install doesn't need
-    & $msbuild (Join-Path $repo 'Flylet.sln') /restore /m /nologo /v:minimal /p:Configuration=Release /p:Platform=$Platform /p:AppxBundle=Never
+    & $msbuild (Join-Path $repo 'Flylet.sln') /restore /m /nologo /v:minimal /p:Configuration=Release /p:Platform=$Platform /p:AppxBundle=Never /p:FakeLaptop=$($FakeLaptop.IsPresent.ToString().ToLower())
     if ($LASTEXITCODE -ne 0) { throw "Build failed (exit code $LASTEXITCODE)." }
 }
 

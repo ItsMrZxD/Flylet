@@ -157,6 +157,15 @@ namespace Flylet.Core.Display
 
                 displayMonitor ??= CreateDisplayMonitorFromMonitorInfo(deviceName);
 
+#if FAKE_LAPTOP
+                // The main monitor plays the laptop screen; set before HMonitor, which makes its brightness controllers
+                if (FakeLaptopPanel.IsOn)
+                {
+                    displayMonitor.IsInBuilt = FakeLaptopPanel.ReportedAsInternal && (info.dwFlags & MONITORINFOF_PRIMARY) != 0;
+                    FakeLaptopPanel.Log($"{deviceName}: built in = {displayMonitor.IsInBuilt}");
+                }
+#endif
+
                 displayMonitor.HMonitor = hMonitor;
 
                 UpdateDisplayMonitor(displayMonitor, info);

@@ -147,6 +147,19 @@ namespace Flylet
 
         internal static void InitializePrivateUseClasses()
         {
+#if FAKE_LAPTOP
+            // Dev identity only, so a fake-laptop build can never act on a real install
+            try
+            {
+                if (Windows.ApplicationModel.Package.Current.Id.Name.EndsWith(".Dev", StringComparison.Ordinal))
+                {
+                    Core.Display.FakeLaptopPanel.Load(
+                        Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, "fake-laptop.txt"));
+                }
+            }
+            catch { }
+#endif
+
 #if Screenshots
             FlyoutHandler.Initialized += (_, __) => Private.ScreenshotHelper.Initialize();
 #endif

@@ -1,0 +1,7 @@
+<Project>
+  <!-- Test-only fake laptop screen for the brightness flyout (see tools/fake-laptop.md).
+       On only with msbuild /p:FakeLaptop=true, i.e. tools/dev-install.ps1 -FakeLaptop. Never in a Store build. -->
+  <PropertyGroup Condition="'$(FakeLaptop)' == 'true'">
+    <DefineConstants>$(DefineConstants);FAKE_LAPTOP</DefineConstants>
+  </PropertyGroup>
+</Project>

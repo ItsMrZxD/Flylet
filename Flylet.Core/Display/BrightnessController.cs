@@ -103,6 +103,11 @@ namespace Flylet.Core.Display
 
         internal override double GetBrightness()
         {
+#if FAKE_LAPTOP
+            if (FakeLaptopPanel.IsOn)
+                return FakeLaptopPanel.Brightness;
+#endif
+
             try
             {
                 var s = new ManagementScope("root\\WMI");
@@ -125,6 +130,14 @@ namespace Flylet.Core.Display
 
         internal override void SetBrightness(double value)
         {
+#if FAKE_LAPTOP
+            if (FakeLaptopPanel.IsOn)
+            {
+                FakeLaptopPanel.Brightness = Math.Truncate(value);
+                return;
+            }
+#endif
+
             try
             {
                 var s = new ManagementScope("root\\WMI");
