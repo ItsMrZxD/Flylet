@@ -30,15 +30,13 @@ own instead, with media controls and a song timeline that keeps moving while the
 > November 2025. Its original authors and contributors built the foundation of this project, and
 > their work is used here under the MIT License. Flylet is not affiliated with them.
 
-## What's new in 0.13
+## What's new in 0.13.2
 
-- **Volume mixer**: an arrow on the volume row opens every app that's playing sound, each with its own slider
-- **Music visualizer**: a timeline that moves with your music. Pick Subtle, Lively, Party, or make your own
-- **Pin button**: keeps the pop-up on screen
-- **New color picker** with saved colors and a hex code
-- **Card border and card shine switches**
+- **Christmas look for Settings**: falling snow, lights and stockings
+- **Brightness fix** for laptops where the slider was missing or only went from 0 to 10
+- **Better stability**, with fixes for rare crashes
 
-Full notes: [Flylet 0.13.0 release](https://github.com/ItsMrZxD/Flylet/releases/tag/v0.13.0).
+Full notes: [Flylet 0.13.2 release](https://github.com/ItsMrZxD/Flylet/releases/tag/v0.13.2). Added in 0.13: a volume mixer, a music visualizer, a pin button, a new color picker, and card border and shine switches ([0.13.0 notes](https://github.com/ItsMrZxD/Flylet/releases/tag/v0.13.0)).
 
 ## What Flylet replaces
 
@@ -121,6 +119,8 @@ Measured on Flylet 0.13 (x64), as the memory number Task Manager shows:
 
 - About 104 MB once flyouts have shown.
 - About 0% CPU when idle.
+
+0.13.2 measured the same: the Christmas look in Settings adds no memory once Settings is closed.
 
 Photo and GIF backgrounds use more, depending on the image.
 
