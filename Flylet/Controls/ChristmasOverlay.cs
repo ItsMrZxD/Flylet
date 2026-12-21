@@ -264,6 +264,19 @@ namespace Flylet.Controls
             Loaded += (_, _) => UpdateTicking();
             Unloaded += (_, _) => StopTicking();
             IsVisibleChanged += (_, _) => UpdateTicking();
+            LayoutUpdated += OnLayoutUpdated;
+        }
+
+        /// <summary>
+        /// Without motion nothing ticks, so the stockings would stay where they were first drawn while the user
+        /// switches tabs or scrolls. Both change the layout, so the scene is drawn again after every layout pass.
+        /// </summary>
+        private void OnLayoutUpdated(object sender, EventArgs e)
+        {
+            if (!ticking && IsLoaded && IsVisible)
+            {
+                Redraw();
+            }
         }
 
         // Windows' "animation effects" switch off means no motion: the snow and lights are drawn once and stay put

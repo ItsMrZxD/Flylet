@@ -102,13 +102,16 @@ namespace Flylet.Core.Display
         private long nextRecoveryTick;
         private const long RecoveryIntervalMs = 5000;
 
+        private int isRecovering;
+
         /// <summary>
         /// Called as the flyout opens. If no display has a slider, looks again instead of showing an empty card.
         /// </summary>
         /// <remarks>
         /// Two things can leave the list empty for good: Windows' brightness service not being ready yet when Flylet
         /// starts with Windows, and a built-in display that isn't recognised as internal. Both are checked again here,
-        /// at most every few seconds because the WMI queries are slow.
+        /// at most every few seconds. The WMI query and the DDC/CI probes can take seconds when nothing answers, so
+        /// they run on a background thread and the flyout opens at once; a slider found shows up when they finish.
         /// </remarks>
         public static void RecoverMissingControllers()
         {
@@ -122,32 +125,86 @@ namespace Flylet.Core.Display
             if (now < self.nextRecoveryTick)
                 return;
 
+            var dispatcher = Application.Current?.Dispatcher;
+            var monitors = DisplayManager.Instance?.DisplayMonitors?.ToList();
+            if (dispatcher == null || monitors == null || Interlocked.Exchange(ref self.isRecovering, 1) == 1)
+                return;
+
             self.nextRecoveryTick = now + RecoveryIntervalMs;
 
             // The first read, at startup, may have come before WMI was ready
-            if (!self.AreWMIMethodsSupported())
+            bool readLevels = !self.AreWMIMethodsSupported();
+
+            Task.Run(() =>
             {
-                self.validWMIBrightnessLevels = self.GetValidWMIBrightnessLevels();
-                self.StartWatcherIfSupported();
+                try
+                {
+                    byte[] levels = readLevels ? self.GetValidWMIBrightnessLevels() : null;
+
+                    var found = new List<BrightnessController>();
+                    foreach (var displayMonitor in monitors)
+                    {
+                        if (displayMonitor.IsInBuilt)
+                            continue;
+
+                        var controllers = CreateBrightnessControllersForDisplayMonitor(displayMonitor);
+                        if (controllers != null)
+                            found.AddRange(controllers);
+                    }
+
+                    dispatcher.BeginInvoke(() => self.FinishRecovery(levels, monitors, found));
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"{nameof(BrightnessManager)}: {ex.Message}");
+                }
+                finally
+                {
+                    Interlocked.Exchange(ref self.isRecovering, 0);
+                }
+            });
+        }
+
+        /// <summary>
+        /// The UI-thread half of <see cref="RecoverMissingControllers"/>: adds what the background look found.
+        /// </summary>
+        private void FinishRecovery(byte[] levels, List<DisplayMonitor> monitors, List<BrightnessController> found)
+        {
+            // The module was turned off, or another path found a slider, while the look ran
+            if (!HasInitialized || BrightnessControllers.Count > 0)
+            {
+                foreach (var controller in found)
+                {
+                    controller.Dispose();
+                }
+                return;
             }
 
-            var monitors = DisplayManager.Instance?.DisplayMonitors;
-            if (monitors == null)
-                return;
-
-            foreach (var displayMonitor in monitors.ToList())
+            if (levels != null && levels.Length > 0 && !AreWMIMethodsSupported())
             {
-                MakeBrightnessControllersForDisplayMonitor(displayMonitor);
+                validWMIBrightnessLevels = levels;
+                StartWatcherIfSupported();
+            }
+
+            foreach (var displayMonitor in monitors)
+            {
+                if (displayMonitor.IsInBuilt)
+                    MakeDefaultBrightnessController(displayMonitor);
+            }
+
+            foreach (var controller in found)
+            {
+                BrightnessControllers.Add(controller);
             }
 
             // Windows offers a WMI brightness control only for a panel it can dim itself, so if one is there and
             // nothing else was found, the built-in display wasn't recognised as internal: give it the slider
-            if (self.BrightnessControllers.Count == 0 && self.AreWMIMethodsSupported())
+            if (BrightnessControllers.Count == 0 && AreWMIMethodsSupported())
             {
-                var target = DisplayManager.Instance.PrimaryDisplayMonitor ?? monitors.FirstOrDefault();
+                var target = DisplayManager.Instance?.PrimaryDisplayMonitor ?? monitors.FirstOrDefault();
                 if (target != null)
                 {
-                    self.MakeDefaultBrightnessController(target);
+                    MakeDefaultBrightnessController(target);
                 }
             }
         }
