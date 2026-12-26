@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>क्रैश लॉग फ़ोल्डर खोलें</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>समय के साथ सिंक किए गए बोल दिखाएँ</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>सिंक किए गए बोल खोजने के लिए गाने का शीर्षक और कलाकार का नाम LRCLIB को भेजता है।</value>
+  </data>
 </root>

@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Buka folder log kerusakan</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Tampilkan lirik tersinkron</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Mengirim judul lagu dan nama artis ke LRCLIB untuk mencari lirik tersinkron.</value>
+  </data>
 </root>

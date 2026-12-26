@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Buka folder log ranap</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Tunjukkan lirik disegerakkan</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Menghantar tajuk lagu dan nama artis kepada LRCLIB untuk mencari lirik disegerakkan.</value>
+  </data>
 </root>

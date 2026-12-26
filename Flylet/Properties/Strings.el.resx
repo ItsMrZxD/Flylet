@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Άνοιγμα φακέλου αρχείων καταγραφής σφαλμάτων</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Εμφάνιση συγχρονισμένων στίχων</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Στέλνει τον τίτλο και τον καλλιτέχνη στο LRCLIB για εύρεση συγχρονισμένων στίχων.</value>
+  </data>
 </root>

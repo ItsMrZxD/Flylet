@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Ouvrir le dossier des journaux de plantage</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Afficher les paroles synchronisées</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Envoie le titre et le nom de l’artiste à LRCLIB pour trouver les paroles synchronisées.</value>
+  </data>
 </root>

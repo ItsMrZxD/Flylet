@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Відкрити теку з журналами збоїв</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Показувати синхронізовані тексти пісень</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Надсилає назву треку та ім’я виконавця до LRCLIB для пошуку синхронізованого тексту.</value>
+  </data>
 </root>

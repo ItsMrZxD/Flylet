@@ -726,4 +726,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Открыть папку с журналами сбоев</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Показывать синхронизированные тексты песен</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Отправляет название трека и имя исполнителя в LRCLIB для поиска синхронизированного текста.</value>
+  </data>
 </root>

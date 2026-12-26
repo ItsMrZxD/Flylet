@@ -39,6 +39,8 @@ namespace Flylet.Controls
         public SessionControl()
         {
             InitializeComponent();
+            LyricsPanel.Height = LyricsHeight;
+            IsVisibleChanged += (_, _) => RefreshLyrics();
 
             Loaded += SessionControl_Loaded;
             Unloaded += SessionControl_Unloaded;
@@ -56,6 +58,8 @@ namespace Flylet.Controls
             {
                 Unsubscribe(oldMediaSession);
             }
+            ClearLyrics();
+            _mediaSession = null;
             if (e.NewValue is MediaSession mediaSession)
             {
                 _mediaSession = mediaSession;
@@ -67,6 +71,7 @@ namespace Flylet.Controls
 
             UpdateAccentColor();
             UpdateBackgroundArt();
+            RefreshLyrics();
         }
 
         // Subscribed only while loaded, and never twice: Loaded used to add a second pair of handlers on top
@@ -82,6 +87,9 @@ namespace Flylet.Controls
             // WPF can raise Loaded twice without Unloaded in between; never subscribe twice
             FlyoutHandler.Instance.UIManager.PropertyChanged -= UIManager_PropertyChanged;
             FlyoutHandler.Instance.UIManager.PropertyChanged += UIManager_PropertyChanged;
+            FlyoutHandler.Instance.UIManager.PropertyChanged -= LyricsSettingChanged;
+            FlyoutHandler.Instance.UIManager.PropertyChanged += LyricsSettingChanged;
+            RefreshLyrics();
             UpdateAccentColor();
         }
 
@@ -93,6 +101,8 @@ namespace Flylet.Controls
             }
 
             FlyoutHandler.Instance.UIManager.PropertyChanged -= UIManager_PropertyChanged;
+            FlyoutHandler.Instance.UIManager.PropertyChanged -= LyricsSettingChanged;
+            ClearLyrics();
         }
 
         // Switching the custom accent on or off, or picking another color, recolors the card right away
@@ -112,12 +122,14 @@ namespace Flylet.Controls
         private void Subscribe(MediaSession mediaSession)
         {
             Unsubscribe(mediaSession);
+            mediaSession.PropertyChanged += LyricsSessionChanged;
             mediaSession.MediaPropertiesChanging += MediaSession_MediaPropertiesChanging;
             mediaSession.MediaPropertiesChanged += MediaSession_MediaPropertiesChanged;
         }
 
         private void Unsubscribe(MediaSession mediaSession)
         {
+            mediaSession.PropertyChanged -= LyricsSessionChanged;
             mediaSession.MediaPropertiesChanging -= MediaSession_MediaPropertiesChanging;
             mediaSession.MediaPropertiesChanged -= MediaSession_MediaPropertiesChanged;
         }
@@ -134,7 +146,11 @@ namespace Flylet.Controls
         {
             Dispatcher.Invoke(() =>
             {
+                if (!ReferenceEquals(sender, _mediaSession))
+                    return;
+
                 EndTrackTransition();
+                RefreshLyrics();
                 UpdateAccentColor();
                 UpdateBackgroundArt();
 
@@ -280,7 +296,7 @@ namespace Flylet.Controls
             var layout = Layout;
             bool pill = layout.IsPill;
 
-            Height = layout.Height;
+            RootGrid.Height = layout.Height;
 
             TopGrid.Height = layout.TopSectionHeight;
             TopGrid.Margin = pill

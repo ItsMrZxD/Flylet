@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Opna möppu með hrunskrám</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Sýna samstilltan lagatexta</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Sendir lagatitil og nafn flytjanda til LRCLIB til að finna samstilltan lagatexta.</value>
+  </data>
 </root>

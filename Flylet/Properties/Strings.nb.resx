@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Åpne mappen med krasjlogger</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Vis synkroniserte sangtekster</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Sender sangtittel og artist til LRCLIB for å finne synkroniserte sangtekster.</value>
+  </data>
 </root>

@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>開啟當機記錄資料夾</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>顯示同步歌詞</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>將歌曲名稱和演出者傳送至 LRCLIB 以尋找同步歌詞。</value>
+  </data>
 </root>

@@ -12,6 +12,7 @@
              xmlns:designTime="clr-namespace:Flylet.DesignTime"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance designTime:MockMediaSession}"
              Width="{DynamicResource FlyoutWidth}" VerticalAlignment="Top">
+    <StackPanel>
     <!-- Sizes, positions and what's visible come from the media card layout (SessionControl.ApplyLayout) -->
     <Grid x:Name="RootGrid" x:FieldModifier="private">
         <!-- Album art as the card's background, blurred and darkened so the text stays readable -->
@@ -258,4 +259,23 @@
             </Border>
         </Grid>
     </Grid>
+        <Border x:Name="LyricsPanel" Visibility="Collapsed" Padding="16,6"
+                Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+            <UniformGrid Rows="3" Columns="1">
+                <UniformGrid.Resources>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="TextAlignment" Value="Center" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                        <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+                    </Style>
+                </UniformGrid.Resources>
+                <TextBlock x:Name="PreviousLyric" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                <TextBlock x:Name="CurrentLyric" FontWeight="SemiBold"
+                           Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                           ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                <TextBlock x:Name="NextLyric" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+            </UniformGrid>
+        </Border>
+    </StackPanel>
 </UserControl>

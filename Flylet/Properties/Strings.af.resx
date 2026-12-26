@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Open omvalloglêergids</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Wys gesinchroniseerde liedjieteks</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Stuur die liedjietitel en kunstenaar na LRCLIB om gesinchroniseerde liedjieteks te vind.</value>
+  </data>
 </root>

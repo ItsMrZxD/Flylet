@@ -1634,6 +1634,7 @@ namespace Flylet.UI
             FlyoutAnimationEnabled = AppDataHelper.FlyoutAnimationEnabled;
             ShowCardBorder = AppDataHelper.ShowCardBorder;
             ShowCardShine = AppDataHelper.ShowCardShine;
+            ShowSynchronizedLyrics = AppDataHelper.ShowSynchronizedLyrics;
             VolumeMixerExpanded = AppDataHelper.VolumeMixerExpanded;
             UseLessMemory = AppDataHelper.UseLessMemory;
 
@@ -1802,17 +1803,33 @@ namespace Flylet.UI
             AppDataHelper.SessionsPanelOrientation = sessionsPanelOrientation;
         }
 
+        private bool showSynchronizedLyrics;
+
+        public bool ShowSynchronizedLyrics
+        {
+            get => showSynchronizedLyrics;
+            set
+            {
+                if (SetProperty(ref showSynchronizedLyrics, value))
+                {
+                    AppDataHelper.ShowSynchronizedLyrics = value;
+                    UpdateCalculatedSessionsPanelMaxHeight();
+                }
+            }
+        }
+
         private void UpdateCalculatedSessionsPanelMaxHeight()
         {
+            double maxCardHeight = sessionControlHeight + (ShowSynchronizedLyrics ? Controls.SessionControl.LyricsHeight : 0);
             if (sessionsPanelOrientation == Orientation.Vertical)
             {
                 var n = maxVerticalSessionControlsCount;
-                CalculatedSessionsPanelMaxHeight = (sessionControlHeight * n) + (DefaultVerticalSpacing * (n - 1));
+                CalculatedSessionsPanelMaxHeight = (maxCardHeight * n) + (DefaultVerticalSpacing * (n - 1));
                 CalculatedSessionsPanelSpacing = DefaultVerticalSpacing;
             }
             else
             {
-                CalculatedSessionsPanelMaxHeight = sessionControlHeight;
+                CalculatedSessionsPanelMaxHeight = maxCardHeight;
                 CalculatedSessionsPanelSpacing = 0;
             }
         }
