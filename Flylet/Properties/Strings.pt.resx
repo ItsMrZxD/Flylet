@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Abrir pasta de registos de falhas</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Mostrar letras sincronizadas</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Envia o título da música e o artista ao LRCLIB para encontrar letras sincronizadas.</value>
+  </data>
 </root>

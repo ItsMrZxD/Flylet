@@ -214,6 +214,12 @@ namespace Flylet.Helpers
             set => SetValue(value);
         }
 
+        public static bool ShowSynchronizedLyrics
+        {
+            get => GetValue(false);
+            set => SetValue(value);
+        }
+
         public static bool ShowVolumeControlInGSMTCFlyout
         {
             get => GetValue(DefaultValuesStore.ShowVolumeControlInGSMTCFlyout);

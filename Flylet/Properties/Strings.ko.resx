@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>충돌 로그 폴더 열기</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>동기화된 가사 표시</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>동기화된 가사를 찾기 위해 곡 제목과 아티스트 이름을 LRCLIB에 전송합니다.</value>
+  </data>
 </root>

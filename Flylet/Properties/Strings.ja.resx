@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>クラッシュ ログのフォルダーを開く</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>同期歌詞を表示</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>同期歌詞を検索するため、曲名とアーティスト名を LRCLIB に送信します。</value>
+  </data>
 </root>

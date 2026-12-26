@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>باز کردن پوشه گزارش‌های خرابی</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>نمایش متن همگام آهنگ</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>عنوان آهنگ و نام هنرمند را برای یافتن متن همگام به LRCLIB می‌فرستد.</value>
+  </data>
 </root>

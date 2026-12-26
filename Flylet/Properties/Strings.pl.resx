@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Otwórz folder dzienników awarii</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Pokazuj zsynchronizowane teksty piosenek</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Wysyła tytuł utworu i nazwę wykonawcy do LRCLIB, aby znaleźć zsynchronizowany tekst.</value>
+  </data>
 </root>

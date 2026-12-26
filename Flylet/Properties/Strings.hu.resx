@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Összeomlásnaplók mappájának megnyitása</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Szinkronizált dalszövegek megjelenítése</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>A szinkronizált dalszövegek kereséséhez elküldi a dal címét és előadóját az LRCLIB-nek.</value>
+  </data>
 </root>

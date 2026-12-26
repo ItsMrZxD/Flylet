@@ -33,6 +33,10 @@
                                          IsOn="{Binding AudioFlyoutHelper.ShowVolumeControlInGSMTCFlyout}"
                                          OnContent="{x:Static resx:Strings.Settings_On}"
                                          OffContent="{x:Static resx:Strings.Settings_Off}" />
+                        <CheckBox Content="{x:Static resx:Strings.Settings_ShowSynchronizedLyrics}"
+                                  IsChecked="{Binding UIManager.ShowSynchronizedLyrics}" />
+                        <TextBlock Text="{x:Static resx:Strings.Settings_ShowSynchronizedLyricsDescription}"
+                                   TextWrapping="Wrap" Style="{DynamicResource CaptionTextBlockStyle}" />
                         <ui:RadioButtons x:Name="orientationCmbBox" x:FieldModifier="private"
                                          Header="{x:Static resx:Strings.AudioFlyoutHelper_SessionsPanelOrientation}"
                                          ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"

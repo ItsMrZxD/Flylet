@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Apri la cartella dei log degli arresti anomali</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Mostra i testi sincronizzati</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Invia il titolo del brano e l’artista a LRCLIB per trovare i testi sincronizzati.</value>
+  </data>
 </root>

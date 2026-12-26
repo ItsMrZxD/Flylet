@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Mở thư mục nhật ký sự cố</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Hiển thị lời bài hát đồng bộ</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Gửi tên bài hát và nghệ sĩ đến LRCLIB để tìm lời bài hát đồng bộ.</value>
+  </data>
 </root>

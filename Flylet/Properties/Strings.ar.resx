@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>فتح مجلد سجلات الأعطال</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>عرض كلمات الأغاني المتزامنة</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>يرسل عنوان الأغنية واسم الفنان إلى LRCLIB للعثور على الكلمات المتزامنة.</value>
+  </data>
 </root>

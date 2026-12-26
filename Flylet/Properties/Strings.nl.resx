@@ -725,4 +725,10 @@
   <data name="About.OpenCrashLogs" xml:space="preserve">
     <value>Map met crashlogboeken openen</value>
   </data>
+  <data name="Settings.ShowSynchronizedLyrics" xml:space="preserve">
+    <value>Gesynchroniseerde songteksten tonen</value>
+  </data>
+  <data name="Settings.ShowSynchronizedLyricsDescription" xml:space="preserve">
+    <value>Stuurt de titel en artiest naar LRCLIB om gesynchroniseerde songteksten te vinden.</value>
+  </data>
 </root>

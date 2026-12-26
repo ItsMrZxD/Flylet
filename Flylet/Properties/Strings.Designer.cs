@@ -1356,6 +1356,18 @@ namespace Flylet.Properties {
             }
         }
         
+        public static string Settings_ShowSynchronizedLyrics {
+            get {
+                return ResourceManager.GetString("Settings.ShowSynchronizedLyrics", resourceCulture);
+            }
+        }
+
+        public static string Settings_ShowSynchronizedLyricsDescription {
+            get {
+                return ResourceManager.GetString("Settings.ShowSynchronizedLyricsDescription", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to On.
         /// </summary>
